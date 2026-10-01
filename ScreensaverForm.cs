@@ -12,7 +12,7 @@ internal enum RunMode { Fullscreen, Preview, Windowed }
 /// </summary>
 internal sealed class ScreensaverForm : Form
 {
-    private readonly WebView2 _web = new() { DefaultBackgroundColor = Color.Black };
+    private WebView2 _web = new() { DefaultBackgroundColor = Color.Black };
     private readonly RunMode _mode;
     private readonly IntPtr _previewParent;
     private readonly System.Windows.Forms.Timer _watch = new() { Interval = 100 };
@@ -36,7 +36,7 @@ internal sealed class ScreensaverForm : Form
         ShowInTaskbar = mode == RunMode.Windowed;
         _web.Dock = DockStyle.Fill;
         Controls.Add(_web);
-        if (!blank && mode != RunMode.Preview) { _splash = new NativeSplash(); Controls.Add(_splash); _splash.BringToFront(); }
+        if (!blank) { _splash = new NativeSplash(); Controls.Add(_splash); _splash.BringToFront(); }   // in the little preview window the splash is the whole show
 
         switch (mode)
         {
@@ -57,7 +57,9 @@ internal sealed class ScreensaverForm : Form
                 break;
         }
 
-        Load += async (_, _) => { if (!_blank) await InitWebAsync(); };
+        // The tiny preview inside the Screen Saver Settings dialog is a child of another process's window, where WebView2 can't be hosted
+        // reliably, so it just shows the native splash picture instead of running the scene.
+        Load += async (_, _) => { if (!_blank && _mode != RunMode.Preview) await InitWebAsync(); };
         Shown += (_, _) =>
         {
             _startCursor = Cursor.Position;
@@ -85,13 +87,38 @@ internal sealed class ScreensaverForm : Form
 
     private async Task InitWebAsync()
     {
-        try
+        // Each mode gets its own WebView2 profile folder: the Settings dialog's Preview button starts a second copy while the first is still
+        // running, and two processes sharing one folder with different settings make WebView2 fail with 0x8007139F.
+        var root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HauntedHouseScreensaver", "WebView2");
+        var primary = Path.Combine(root, _mode == RunMode.Fullscreen ? "run" : "debug");
+        try { await InitWebAsync(primary); }
+        catch (Exception ex)
         {
-            var dataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "HauntedHouseScreensaver", "WebView2");
+            Program.Log("WebView2 init failed (retrying with a private profile): " + ex.Message);
+            try
+            {
+                Controls.Remove(_web); _web.Dispose();                       // a control whose first start failed can't be started again
+                _web = new WebView2 { DefaultBackgroundColor = Color.Black, Dock = DockStyle.Fill };
+                Controls.Add(_web); _splash?.BringToFront();
+                await InitWebAsync(Path.Combine(root, "p" + Environment.ProcessId));
+            }
+            catch (Exception ex2)
+            {
+                Program.Log("WebView2 init failed: " + ex2);
+                if (_mode == RunMode.Fullscreen) RequestExit(); // never leave the user stuck on a black screen
+            }
+        }
+    }
+
+    private async Task InitWebAsync(string dataDir)
+    {
+        {
             // GPU flags: make sure 2D canvas is GPU-rasterised even on drivers that are on the block-list.
             var opts = new CoreWebView2EnvironmentOptions("--ignore-gpu-blocklist --enable-gpu-rasterization --enable-zero-copy --autoplay-policy=no-user-gesture-required --disable-features=CalculateNativeWinOcclusion");
             var env = await CoreWebView2Environment.CreateAsync(null, dataDir, opts);
+            Program.Log("webview environment ready, profile " + dataDir);
             await _web.EnsureCoreWebView2Async(env);
+            Program.Log("webview controller ready");
 
             var wv = _web.CoreWebView2;
             wv.Settings.AreDefaultContextMenusEnabled = false;
@@ -104,29 +131,31 @@ internal sealed class ScreensaverForm : Form
 
             wv.AddWebResourceRequestedFilter(WebAssets.Origin + "*", CoreWebView2WebResourceContext.All);
             wv.WebResourceRequested += (_, e) => WebAssets.OnRequest(wv, e);
-            wv.WebMessageReceived += (_, e) => { if (e.TryGetWebMessageAsString() == "exit") RequestExit(); };
+            wv.WebMessageReceived += (_, e) =>
+            {
+                var msg = e.TryGetWebMessageAsString();
+                Program.Log("page message: " + msg);
+                if (msg == "exit") RequestExit();
+                else if (msg == "splash") HideSplashSoon(150);   // the page has painted its own copy of the splash: hand over without a black gap
+            };
             wv.NavigationCompleted += (_, e) =>
             {
+                Program.Log("navigation completed: " + e.IsSuccess + " " + e.WebErrorStatus);
                 if (!e.IsSuccess) Program.Log("Navigation failed: " + e.WebErrorStatus);
                 _web.Focus();
-                HideSplashSoon();
+                HideSplashSoon(4000);   // fallback in case the page never reports in
             };
 
             var extra = _mode switch { RunMode.Preview => "&preview", RunMode.Windowed => "&debug", _ => "" };
             wv.Navigate(WebAssets.Origin + "index.html?" + _settings.ToQuery(_sound) + extra);
         }
-        catch (Exception ex)
-        {
-            Program.Log("WebView2 init failed: " + ex);
-            if (_mode == RunMode.Fullscreen) RequestExit(); // never leave the user stuck on a black screen
-        }
     }
 
     /// <summary>The page paints its own (identical) splash right after it loads; hand over once that is on screen.</summary>
-    private async void HideSplashSoon()
+    private async void HideSplashSoon(int delayMs)
     {
         if (_splash == null) return;
-        await Task.Delay(450);
+        await Task.Delay(delayMs);
         if (_splash != null) { Controls.Remove(_splash); _splash.Dispose(); _splash = null; }
     }
 
