@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Haunted House Screensaver</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
+  canvas{display:block;width:100vw;height:100vh;background:#000}
+  #fps{position:fixed;left:12px;top:8px;font:14px Consolas,monospace;color:#7f7;display:none}
+  #splash{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 55%,#2a0d02 0%,#0d0401 55%,#030100 100%);display:flex;align-items:center;justify-content:center;transition:opacity .9s ease}
+  #splash.gone{opacity:0;pointer-events:none}
+  #splash svg{width:min(96vw,177vh);height:auto;max-height:96vh}
+  #splash .glow{animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{filter:drop-shadow(0 0 14px #ff7a00) drop-shadow(0 0 40px #ff5a00)}50%{filter:drop-shadow(0 0 26px #ffa030) drop-shadow(0 0 70px #ff6a00)}}
+  #splash .bat{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  #splash .bat.b2{animation-delay:-1.1s}#splash .bat.b3{animation-delay:-2.1s}
+  @keyframes bob{0%,100%{transform:translateY(0) scaleY(1)}25%{transform:translateY(-14px) scaleY(.82)}50%{transform:translateY(4px) scaleY(1.05)}75%{transform:translateY(-8px) scaleY(.9)}}
+  #splash .flick{animation:flick 1.7s steps(1) infinite}
+  @keyframes flick{0%{opacity:1}12%{opacity:.82}24%{opacity:1}55%{opacity:.9}70%{opacity:1}86%{opacity:.8}100%{opacity:1}}
+  #splash .bar{animation:slide 1.6s ease-in-out infinite}
+  @keyframes slide{0%{transform:translateX(-380px)}100%{transform:translateX(980px)}}
+  #splash .dots tspan{animation:dot 1.2s infinite}#splash .dots tspan:nth-child(2){animation-delay:.2s}#splash .dots tspan:nth-child(3){animation-delay:.4s}
+  @keyframes dot{0%,20%{opacity:0}40%,100%{opacity:1}}
+</style>
+</head>
+<body>
+<div id="splash"><svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-label="Happy Halloween">
+  <defs>
+    <linearGradient id="tx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd56a"/><stop offset=".45" stop-color="#ff9a1a"/><stop offset="1" stop-color="#ff5a00"/></linearGradient>
+    <radialGradient id="pk" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff7a00"/><stop offset="1" stop-color="#b83f00"/></radialGradient>
+    <clipPath id="barclip"><rect x="470" y="770" width="660" height="10" rx="5"/></clipPath>
+  </defs>
+  
+    <g transform="translate(300 170) scale(1.5)"><g class="bat"><path d="M0 0 C-10 -20 -34 -28 -70 -14 C-58 -8 -52 2 -50 14 C-40 6 -30 6 -22 16 C-14 8 -8 8 0 22 C8 8 14 8 22 16 C30 6 40 6 50 14 C52 2 58 -8 70 -14 C34 -28 10 -20 0 0 Z" fill="#ff8a1c"/><path d="M-6 -4 L-10 -20 L0 -10 L10 -20 L6 -4 Z" fill="#ff8a1c"/></g></g>
+    <g transform="translate(1290 140) scale(1.8)"><g class="bat b2"><path d="M0 0 C-10 -20 -34 -28 -70 -14 C-58 -8 -52 2 -50 14 C-40 6 -30 6 -22 16 C-14 8 -8 8 0 22 C8 8 14 8 22 16 C30 6 40 6 50 14 C52 2 58 -8 70 -14 C34 -28 10 -20 0 0 Z" fill="#ff8a1c"/><path d="M-6 -4 L-10 -20 L0 -10 L10 -20 L6 -4 Z" fill="#ff8a1c"/></g></g>
+    <g transform="translate(820 90) scale(1.1)"><g class="bat b3"><path d="M0 0 C-10 -20 -34 -28 -70 -14 C-58 -8 -52 2 -50 14 C-40 6 -30 6 -22 16 C-14 8 -8 8 0 22 C8 8 14 8 22 16 C30 6 40 6 50 14 C52 2 58 -8 70 -14 C34 -28 10 -20 0 0 Z" fill="#ff8a1c"/><path d="M-6 -4 L-10 -20 L0 -10 L10 -20 L6 -4 Z" fill="#ff8a1c"/></g></g>
+    <g transform="translate(1130 260) scale(0.9)"><g class="bat b2"><path d="M0 0 C-10 -20 -34 -28 -70 -14 C-58 -8 -52 2 -50 14 C-40 6 -30 6 -22 16 C-14 8 -8 8 0 22 C8 8 14 8 22 16 C30 6 40 6 50 14 C52 2 58 -8 70 -14 C34 -28 10 -20 0 0 Z" fill="#ff8a1c"/><path d="M-6 -4 L-10 -20 L0 -10 L10 -20 L6 -4 Z" fill="#ff8a1c"/></g></g>
+    <g transform="translate(470 275) scale(0.8)"><g class="bat b3"><path d="M0 0 C-10 -20 -34 -28 -70 -14 C-58 -8 -52 2 -50 14 C-40 6 -30 6 -22 16 C-14 8 -8 8 0 22 C8 8 14 8 22 16 C30 6 40 6 50 14 C52 2 58 -8 70 -14 C34 -28 10 -20 0 0 Z" fill="#ff8a1c"/><path d="M-6 -4 L-10 -20 L0 -10 L10 -20 L6 -4 Z" fill="#ff8a1c"/></g></g>
+  <g class="glow">
+    <text x="800" y="420" text-anchor="middle" font-family="Chiller,'Creepster','Jokerman',Impact,'Arial Black',sans-serif" font-size="210" font-weight="700" letter-spacing="6" fill="url(#tx)" stroke="#6b1d00" stroke-width="6" paint-order="stroke">HAPPY</text>
+    <text x="800" y="610" text-anchor="middle" font-family="Chiller,'Creepster','Jokerman',Impact,'Arial Black',sans-serif" font-size="210" font-weight="700" letter-spacing="6" fill="url(#tx)" stroke="#6b1d00" stroke-width="6" paint-order="stroke">HALLOWEEN</text>
+  </g>
+  
+    <g class="flick" transform="translate(190 640) scale(0.95)">
+      <ellipse cx="0" cy="12" rx="118" ry="96" fill="url(#pk)" stroke="#5a1c00" stroke-width="5"/>
+      <path d="M-60 -78 C-96 -34 -96 56 -60 100 M60 -78 C96 -34 96 56 60 100 M-26 -88 C-44 -40 -44 70 -26 106 M26 -88 C44 -40 44 70 26 106" fill="none" stroke="#a63c00" stroke-width="5" opacity=".7"/>
+      <path d="M-14 -84 C-10 -112 6 -122 22 -124 C20 -108 14 -98 12 -84 Z" fill="#3d2a0a" stroke="#1c1203" stroke-width="3"/>
+      <path d="M-62 -6 L-20 -6 L-41 -52 Z" fill="#ffe27a"/><path d="M20 -6 L62 -6 L41 -52 Z" fill="#ffe27a"/>
+      <path d="M-84 36 L-56 58 L-34 38 L-8 62 L16 38 L40 60 L66 38 L86 36 C70 84 38 98 0 98 C-38 98 -70 84 -84 36 Z" fill="#ffe27a"/>
+      <path d="M-84 36 L-56 58 L-34 38 L-8 62 L16 38 L40 60 L66 38 L86 36" fill="none" stroke="#5a1c00" stroke-width="3"/>
+    </g>
+    <g class="flick" transform="translate(1410 640) scale(0.95)">
+      <ellipse cx="0" cy="12" rx="118" ry="96" fill="url(#pk)" stroke="#5a1c00" stroke-width="5"/>
+      <path d="M-60 -78 C-96 -34 -96 56 -60 100 M60 -78 C96 -34 96 56 60 100 M-26 -88 C-44 -40 -44 70 -26 106 M26 -88 C44 -40 44 70 26 106" fill="none" stroke="#a63c00" stroke-width="5" opacity=".7"/>
+      <path d="M-14 -84 C-10 -112 6 -122 22 -124 C20 -108 14 -98 12 -84 Z" fill="#3d2a0a" stroke="#1c1203" stroke-width="3"/>
+      <path d="M-62 -6 L-20 -6 L-41 -52 Z" fill="#ffe27a"/><path d="M20 -6 L62 -6 L41 -52 Z" fill="#ffe27a"/>
+      <path d="M-84 36 L-56 58 L-34 38 L-8 62 L16 38 L40 60 L66 38 L86 36 C70 84 38 98 0 98 C-38 98 -70 84 -84 36 Z" fill="#ffe27a"/>
+      <path d="M-84 36 L-56 58 L-34 38 L-8 62 L16 38 L40 60 L66 38 L86 36" fill="none" stroke="#5a1c00" stroke-width="3"/>
+    </g>
+  <text x="800" y="705" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="34" fill="#ffb86b" opacity=".9">something wicked this way comes</text>
+  <text class="dots" x="800" y="822" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="22" letter-spacing="3" fill="#ff9a3a">SUMMONING THE HAUNTED HOUSE<tspan>.</tspan><tspan>.</tspan><tspan>.</tspan></text>
+  <rect x="470" y="770" width="660" height="10" rx="5" fill="#3a1500"/>
+  <g clip-path="url(#barclip)"><rect class="bar" x="470" y="770" width="260" height="10" rx="5" fill="#ff8a1c"/></g>
+</svg></div>
+<canvas id="c"></canvas>
+<div id="fps"></div>
+<!-- Load order matters: each file adds to the global HH namespace. -->
+<script src="js/util.js"></script>
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/scenery.js"></script>
+<script src="baked/baked.js"></script>
+<script src="js/cat_data.js"></script>
+<script src="js/actors.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/mystery-core.js"></script>
+<script src="js/classic.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
