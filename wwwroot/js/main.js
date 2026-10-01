@@ -22,8 +22,8 @@
   // load the pre-rendered scenery layers (vector scene), then build the scene
   if (classic || !HH.baked) setTimeout(boot, 120);
   else {
-    let left = 2; HH.bakedImgs = {};
-    for (const n of ['house', 'fg']) { const im = new Image(); im.onload = im.onerror = () => { if (--left === 0) setTimeout(boot, 30); }; im.src = 'baked/' + n + '.webp'; HH.bakedImgs[n] = im; }
+    let left = 4; HH.bakedImgs = {};
+    for (const n of ['house', 'fg', 'moon', 'clouds']) { const im = new Image(); im.onload = im.onerror = () => { if (--left === 0) setTimeout(boot, 30); }; im.src = 'baked/' + n + '.webp'; HH.bakedImgs[n] = im; }
   }
 
   // Ask the native host (WebView2) to close. Harmless when opened in a normal browser.

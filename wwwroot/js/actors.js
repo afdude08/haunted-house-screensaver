@@ -36,13 +36,12 @@
   A.Clouds = class {
     constructor(world) {
       this.world = world;
-      const kinds = ['thick', 'thick', 'wisp', 'thick', 'wisp'];
-      this.sprites = kinds.map((k, i) => ({ ...HH.assets.cloud(11 + i * 11, k), kind: k }));
+      this.sprites = HH.assets.CLOUD_SET.map((k, i) => HH.assets.cloud(i));
       this.items = [];
       const n = HH.config.clouds > 0 ? Math.min(14, HH.config.clouds * 2 + 3) : 0;      // a real cloud cover, more with a higher setting
       for (let i = 0; i < n; i++) {
-        const sp = this.sprites[i % this.sprites.length], thick = sp.kind === 'thick', sc = thick ? R(2.4, 4.4) : R(3, 5.5);
-        this.items.push({ sp, sc, x: world.x0 - 1200 + Math.random() * (world.x1 - world.x0 + 1200), y: thick ? R(-120, 520) : R(60, 820), v: R(4, 13) / (sc * 0.35), a: thick ? R(0.7, 0.98) : R(0.5, 0.85) });
+        const sp = this.sprites[i % this.sprites.length], wisp = sp.kind === 'wisp', sc = wisp ? R(1.8, 2.8) : sp.kind === 'big' ? R(1.2, 2.2) : R(0.9, 1.7);
+        this.items.push({ sp, sc, x: world.x0 - 1200 + Math.random() * (world.x1 - world.x0 + 1200), y: wisp ? R(120, 760) : R(-200, 420), v: R(4, 13) / (sc * 0.4), a: wisp ? R(0.5, 0.8) : R(0.62, 0.92) });
       }
       this.items.sort((p, q) => p.sc - q.sc);                                            // small (far) clouds first
     }

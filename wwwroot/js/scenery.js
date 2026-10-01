@@ -676,12 +676,6 @@
       }
     }
     for (const s of segs) { if (s.twig || (s.w0 + s.w1) / 2 < 5) continue; limb(s.x0, s.y0, s.x1, s.y1, s.w0, s.w1, s.u, s.arc0); }
-    // root flare: a wide textured base where the trunk meets the ground
-    bark.setTransform(new DOMMatrix([0.9, 0, 0, 0.9, o.x - 230, o.y - 500]));
-    g.fillStyle = bark; g.beginPath(); g.ellipse(o.x, o.y - 16, o.w * 0.62, o.w * 0.34, 0, 0, TAU); g.fill();
-    const gd = g.createRadialGradient(o.x, o.y - 16, 4, o.x, o.y - 16, o.w * 0.66); gd.addColorStop(0, 'rgba(6,3,0,0.1)'); gd.addColorStop(1, 'rgba(6,3,0,0.6)');
-    g.fillStyle = gd; g.beginPath(); g.ellipse(o.x, o.y - 16, o.w * 0.62, o.w * 0.34, 0, 0, TAU); g.fill();
-
     // weathering on the trunk and big limbs: moss on the shaded side, pale lichen, dark knots
     for (const sg of segs) {
       if (sg.twig || sg.w0 < 16) continue;

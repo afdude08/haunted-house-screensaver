@@ -2,7 +2,7 @@
 <!-- bake.html - development tool. Renders one of the static scenery layers (house/ground or trees/rocks) at exactly 3840x2160 on a
      transparent page so tools/bake.ps1 can screenshot it into wwwroot/baked/*.webp. The screensaver then loads those images
      instead of drawing the yard, house and trees from scratch at every start (which took several seconds at 4K).
-     Usage: bake.html?layer=house  or  bake.html?layer=fg   (the page title reports the owl's perch position when layer=fg) -->
+     Usage: bake.html?layer=house | fg | moon | clouds   (the page title reports the owl's perch position when layer=fg) -->
 <html><head><meta charset="utf-8"><title>bake</title>
 <style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style></head>
 <body><canvas id="c" width="3840" height="2160"></canvas>
@@ -14,6 +14,9 @@
   var layer = new URLSearchParams(location.search).get('layer') || 'house';
   var g = document.getElementById('c').getContext('2d');
   var world = { x0: 0, x1: HH.W, y0: 0, y1: HH.H };
-  if (layer === 'house') HH.scenery.drawHouse(g, world); else HH.scenery.drawForeground(g, world);
+  if (layer === 'house') HH.scenery.drawHouse(g, world);
+  else if (layer === 'fg') HH.scenery.drawForeground(g, world);
+  else if (layer === 'moon') g.drawImage(HH.assets.moonRender(HH.assets.MOON_BAKE), 0, 0);
+  else if (layer === 'clouds') HH.assets.CLOUD_SET.forEach(function (k, i) { g.drawImage(HH.assets.cloudRender(11 + i * 11, k), 0, i * 400); });
   document.title = 'baked ' + JSON.stringify(HH.scenery.layout.perch);
 </script></body></html>

@@ -10,7 +10,7 @@ $server = Start-Process python -ArgumentList "-m", "http.server", $port, "--dire
 Start-Sleep 2
 try {
   $tmp = Join-Path $env:TEMP 'hh_bake'; New-Item -ItemType Directory -Force $tmp | Out-Null
-  foreach ($layer in 'house', 'fg') {
+  foreach ($layer in 'house', 'fg', 'moon', 'clouds') {
     $png = Join-Path $tmp "$layer.png"
     & $chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --default-background-color=00000000 `
       --window-size=3866,2260 --virtual-time-budget=60000 --run-all-compositor-stages-before-draw "--screenshot=$png" "http://localhost:$port/tools/bake.html?layer=$layer" 2>$null
