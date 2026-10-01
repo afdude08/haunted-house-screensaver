@@ -335,19 +335,12 @@
       trimRect(g, w.x - 13, w.y - 17, w.w + 26, 8);
       trimRect(g, w.x - 16, w.y - 22, w.w + 32, 5);
     }
-    const gl = g.createLinearGradient(left, top, left + w.w, top + h);
-    gl.addColorStop(0, '#1b2246'); gl.addColorStop(0.5, '#0a0e24'); gl.addColorStop(1, '#141a38');
-    g.fillStyle = gl; g.fill(p);
-    if (w.shape !== 'round') {                                                      // panes: inset sash, a glint of reflection in each
+    g.fillStyle = '#111524'; g.fill(p);                                             // one flat colour like the original until a window is lit
+    if (w.shape !== 'round') {                                                      // thin gold hairline just inside each pane, as in the classic art
       const cw = w.w / w.cols, ch = h / w.rows;
-      for (let i = 0; i < w.cols; i++) for (let j = 0; j < w.rows; j++) {
-        const cx = left + i * cw, cy = top + j * ch;
-        g.save(); g.clip(p);
-        g.fillStyle = 'rgba(170,190,255,0.075)'; g.beginPath(); g.moveTo(cx + 3, cy + 3); g.lineTo(cx + cw * 0.62, cy + 3); g.lineTo(cx + 3, cy + ch * 0.66); g.closePath(); g.fill();
-        g.fillStyle = 'rgba(170,190,255,0.04)'; g.beginPath(); g.moveTo(cx + cw * 0.7, cy + ch - 3); g.lineTo(cx + cw - 3, cy + ch * 0.55); g.lineTo(cx + cw - 3, cy + ch - 3); g.closePath(); g.fill();
-        g.strokeStyle = 'rgba(120,140,215,0.4)'; g.lineWidth = 1; g.strokeRect(cx + 2.5, cy + 2.5, cw - 5, ch - 5);
-        g.restore();
-      }
+      g.save(); g.clip(p); g.strokeStyle = 'rgba(150,115,36,0.6)'; g.lineWidth = 1.2;
+      for (let i = 0; i < w.cols; i++) for (let j = 0; j < w.rows; j++) g.strokeRect(left + i * cw + 3, top + j * ch + 3, cw - 6, ch - 6);
+      g.restore();
     }
     g.strokeStyle = TRIM; g.lineWidth = w.shape === 'round' ? 4 : 7; g.lineJoin = 'round'; g.stroke(p);
     g.strokeStyle = 'rgba(8,12,38,0.7)'; g.lineWidth = 1.5; g.stroke(p);
