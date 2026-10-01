@@ -258,49 +258,74 @@
     g.fillStyle = hz; g.fillRect(x0, 1690, W, 140);
   }
 
-  /** A faceted boulder: two rings of shaded facets lit from the upper left, with cracks, speckle, moss and a contact shadow. */
+  // ---- realistic rocks: every rock is a little height-field lit pixel by pixel (see drawRock) ----
+  const rockHash = (x, y, sd) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(sd | 0, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const rockNoise = (x, y, sd) => {
+    const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+    const a = rockHash(ix, iy, sd), b = rockHash(ix + 1, iy, sd), c = rockHash(ix, iy + 1, sd), d = rockHash(ix + 1, iy + 1, sd);
+    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+  };
+  const rockFbm = (x, y, sd, oct) => { let t = 0, amp = 0.5, f = 1, n = 0; for (let o = 0; o < oct; o++) { t += amp * rockNoise(x * f, y * f, sd + o * 17); n += amp; f *= 2.07; amp *= 0.5; } return t / n; };
+  const ROCK_STONES = [                      // [dark rgb, light rgb]: grey granite, brown sandstone, blue-grey slate, warm limestone
+    [[50, 48, 48], [124, 118, 112]], [[58, 44, 34], [138, 108, 78]], [[42, 47, 58], [108, 116, 132]], [[66, 60, 50], [150, 138, 118]],
+  ];
+
+  /** A boulder rendered as a height-field: an angular body (intersection of random planes), rough surface, strata, cracks, speckle, moss and lichen,
+   *  lit from the upper left with soft ambient occlusion in the crevices. Drawn into a small canvas, then stamped with a contact shadow. */
   function drawRock(g, cx, cy, sz, r) {
-    const n = 9 + ((r() * 4) | 0), P = [];
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * TAU + (r() - 0.5) * 0.35, rr = sz * (0.72 + r() * 0.42);
-      let px = cx + Math.cos(a) * rr * 1.3, py = cy + Math.sin(a) * rr * 0.74;
-      if (Math.sin(a) > 0.45) py = cy + sz * 0.26 + (r() - 0.5) * sz * 0.08;   // flat base
-      P.push([px, py]);
+    const seed = (r() * 1e6) | 0, stone = ROCK_STONES[(r() * ROCK_STONES.length) | 0], dark = stone[0], light = stone[1];
+    const rx = sz * (1.15 + r() * 0.3), ry = sz * (0.7 + r() * 0.18);
+    // contact shadow on the ground
+    const sh = g.createRadialGradient(cx + sz * 0.12, cy + ry * 0.55, sz * 0.1, cx + sz * 0.12, cy + ry * 0.55, rx * 1.35);
+    sh.addColorStop(0, 'rgba(0,0,0,0.62)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+    g.save(); g.translate(cx + sz * 0.12, cy + ry * 0.55); g.scale(1, 0.26); g.translate(-(cx + sz * 0.12), -(cy + ry * 0.55)); g.fillStyle = sh; g.beginPath(); g.arc(cx + sz * 0.12, cy + ry * 0.55, rx * 1.35, 0, TAU); g.fill(); g.restore();
+
+    // angular silhouette: intersection of 7-10 tangent planes
+    const planes = [], np = 7 + ((r() * 4) | 0);
+    for (let i = 0; i < np; i++) { const a = (i / np) * TAU + (r() - 0.5) * 0.7, d = 0.82 + r() * 0.26; planes.push([Math.cos(a), Math.sin(a), d]); }
+    planes.push([0, 1, 0.5 + r() * 0.1]);                                                // flat bed on the ground
+    const pad = 6, W = Math.ceil(rx * 2 + pad * 2), H = Math.ceil(ry * 2 + pad * 2), ox = W / 2, oy = H / 2 - ry * 0.12;
+    const hgt = new Float32Array(W * H), inside = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const u = (x - ox) / rx, v = (y - oy) / ry;
+      let rho = 0; for (const pl of planes) rho = Math.max(rho, (u * pl[0] + v * pl[1]) / pl[2]);
+      const edgeN = (rockFbm(x * 0.07 + seed, y * 0.07, seed, 3) - 0.5) * 0.16;           // chipped, irregular outline
+      rho += edgeN;
+      const i = y * W + x;
+      inside[i] = Math.max(0, Math.min(1, (1 - rho) * Math.min(rx, ry) * 0.5));           // soft 1-2 px antialiased edge
+      if (rho >= 1) continue;
+      const dome = Math.pow(Math.max(0, 1 - Math.pow(Math.max(rho, 0), 2.4)), 0.55);
+      const rough = rockFbm(x * 0.045, y * 0.045, seed + 3, 5) - 0.5;
+      const strata = Math.sin((y * 0.11) + rockFbm(x * 0.02, y * 0.02, seed + 9, 2) * 9) * 0.035;
+      const crack = Math.pow(1 - Math.abs(2 * rockFbm(x * 0.03 + 40, y * 0.03, seed + 21, 4) - 1), 20);
+      hgt[i] = dome * 0.62 + rough * 0.34 + strata - crack * 0.12 + rockNoise(x * 0.5, y * 0.5, seed + 31) * 0.012;
     }
-    const sh = g.createRadialGradient(cx + sz * 0.15, cy + sz * 0.3, sz * 0.2, cx + sz * 0.15, cy + sz * 0.3, sz * 1.6);
-    sh.addColorStop(0, 'rgba(0,0,0,0.6)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
-    g.save(); g.translate(cx + sz * 0.15, cy + sz * 0.3); g.scale(1, 0.24); g.translate(-(cx + sz * 0.15), -(cy + sz * 0.3)); g.fillStyle = sh; g.beginPath(); g.arc(cx + sz * 0.15, cy + sz * 0.3, sz * 1.6, 0, TAU); g.fill(); g.restore();
-    const C = [cx - sz * 0.22, cy - sz * 0.22], Q = P.map((p) => [C[0] + (p[0] - C[0]) * (0.5 + r() * 0.12), C[1] + (p[1] - C[1]) * (0.5 + r() * 0.12)]);
-    const shade = (mx, my, base) => {                                  // brightness of a facet from its direction relative to the light (upper left)
-      const dx = mx - cx, dy = my - cy, m = Math.hypot(dx, dy) || 1, lit = (-dx * 0.55 - dy * 0.83) / m;
-      return Math.max(5, Math.min(58, base + lit * 17 + (r() - 0.5) * 6));
-    };
-    const tone = 8 + r() * 10, sat = 8 + r() * 10, base = 22 + r() * 6;
-    const face = (pts, mx, my, b) => { g.beginPath(); pts.forEach((q, i) => { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); g.fillStyle = `hsl(${tone},${sat}%,${shade(mx, my, b)}%)`; g.fill(); g.strokeStyle = 'rgba(8,5,4,0.4)'; g.lineWidth = 1; g.stroke(); };
-    for (let i = 0; i < n; i++) {                                       // outer ring of facets
-      const j = (i + 1) % n, mx = (P[i][0] + P[j][0] + Q[i][0] + Q[j][0]) / 4, my = (P[i][1] + P[j][1] + Q[i][1] + Q[j][1]) / 4;
-      face([P[i], P[j], Q[j], Q[i]], mx, my, base - 3);
+    const cv = HH.makeCanvas(W, H), cg = cv.getContext('2d'), im = cg.createImageData(W, H);
+    const Lx = -0.55, Ly = -0.68, Lz = 0.48, K = Math.max(0.8, 55 / sz);                  // light from the upper left; bigger slopes on small rocks
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x; if (inside[i] <= 0) continue;
+      const dx = (hgt[i + 1] - hgt[i - 1]) * K * sz * 0.5, dy = (hgt[i + W] - hgt[i - W]) * K * sz * 0.5;
+      const nl = Math.hypot(dx, dy, 1), nx = -dx / nl, ny = -dy / nl, nz = 1 / nl;
+      let lam = Math.max(0, nx * Lx + ny * Ly + nz * Lz) / 0.62;
+      const grain = rockFbm(x * 0.18, y * 0.18, seed + 5, 3), mott = rockFbm(x * 0.03, y * 0.03, seed + 7, 3);
+      const spk = rockHash(x, y, seed);
+      const ao = 0.55 + 0.45 * Math.min(1, Math.max(0, (hgt[i] + 0.12) * 1.7));           // crevices and the foot of the rock are darker
+      const edge = Math.min(1, inside[i] * 3);
+      let t = Math.min(1, Math.max(0, mott * 1.25 - 0.1 + (grain - 0.5) * 0.5));
+      let R = dark[0] + (light[0] - dark[0]) * t, G = dark[1] + (light[1] - dark[1]) * t, B = dark[2] + (light[2] - dark[2]) * t;
+      if (spk > 0.985) { R *= 1.5; G *= 1.5; B *= 1.5; } else if (spk < 0.012) { R *= 0.5; G *= 0.5; B *= 0.5; }   // mineral grains
+      const up = Math.max(0, -ny) * Math.max(0, nz);
+      const moss = Math.max(0, rockFbm(x * 0.05 + 80, y * 0.05, seed + 41, 4) - 0.52) * 4.2 * (0.35 + up);   // moss on the shaded, upward faces
+      const lichen = Math.max(0, rockFbm(x * 0.12 + 20, y * 0.12, seed + 51, 3) - 0.66) * 6;
+      if (moss > 0) { const m = Math.min(0.75, moss); R += (50 - R) * m; G += (66 - G) * m; B += (34 - B) * m; }
+      if (lichen > 0) { const m = Math.min(0.6, lichen); R += (158 - R) * m; G += (162 - G) * m; B += (136 - B) * m; }
+      const light1 = 0.26 + 0.9 * lam, spec = 0;
+      const o = i * 4;
+      im.data[o] = Math.min(255, R * light1 * ao * (0.85 + 0.15 * edge) + spec * 150); im.data[o + 1] = Math.min(255, G * light1 * ao * (0.85 + 0.15 * edge) + spec * 160); im.data[o + 2] = Math.min(255, B * light1 * ao * (0.85 + 0.15 * edge) + spec * 190 + 4);
+      im.data[o + 3] = Math.min(255, inside[i] * 255 * 1.6);
     }
-    for (let i = 0; i < n; i++) { const j = (i + 1) % n; face([C, Q[i], Q[j]], (Q[i][0] + Q[j][0]) / 2 + sz * 0.1, (Q[i][1] + Q[j][1]) / 2 + sz * 0.1, base + 5); }   // lit top
-    g.save(); g.beginPath(); P.forEach((q, i) => { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); g.clip();
-    for (let i = 0; i < Math.round(sz * 1.2); i++) {                     // mineral speckle
-      const a = r() * TAU, rr = Math.sqrt(r()) * sz;
-      g.fillStyle = r() < 0.5 ? 'rgba(220,200,175,0.22)' : 'rgba(0,0,0,0.3)'; g.fillRect(cx + Math.cos(a) * rr * 1.2, cy + Math.sin(a) * rr * 0.65, 1.3, 1.3);
-    }
-    if (r() < 0.6) {                                                    // moss on the lit top
-      g.fillStyle = 'rgba(48,66,34,0.5)';
-      for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(C[0] + (r() - 0.3) * sz * 0.8, C[1] + (r() - 0.6) * sz * 0.2, sz * (0.14 + r() * 0.2), sz * 0.07, 0, 0, TAU); g.fill(); }
-    }
-    g.strokeStyle = 'rgba(6,4,3,0.7)'; g.lineWidth = 1.4;              // cracks
-    for (let k = 0; k < 2; k++) { const i = (r() * n) | 0; g.beginPath(); g.moveTo(P[i][0], P[i][1]); let x = P[i][0], y = P[i][1]; for (let s2 = 0; s2 < 4; s2++) { x += (C[0] - x) * 0.22 + (r() - 0.5) * sz * 0.14; y += (C[1] - y) * 0.22 + (r() - 0.5) * sz * 0.08; g.lineTo(x, y); } g.stroke(); }
-    g.restore();
-    g.beginPath(); P.forEach((q, i) => { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath();
-    g.strokeStyle = 'rgba(4,3,3,0.92)'; g.lineWidth = 2.2 + sz * 0.022; g.lineJoin = 'round'; g.stroke();
-    g.strokeStyle = 'rgba(225,205,180,0.4)'; g.lineWidth = 1.8;          // moonlit rim on the edges that face the light
-    for (let i = 0; i < n; i++) {
-      const j = (i + 1) % n, mx = (P[i][0] + P[j][0]) / 2 - cx, my = (P[i][1] + P[j][1]) / 2 - cy;
-      if (-mx * 0.55 - my * 0.83 > 0.35 * Math.hypot(mx, my)) { g.beginPath(); g.moveTo(P[i][0], P[i][1]); g.lineTo(P[j][0], P[j][1]); g.stroke(); }
-    }
+    cg.putImageData(im, 0, 0);
+    g.drawImage(cv, cx - ox, cy - oy);
   }
 
   function windowFrame(g, w) {
@@ -689,7 +714,7 @@
     for (let i = 0; i < 46; i++) {
       const cy = 1850 + Math.pow(r(), 1.25) * 330, cx = world.x0 + r() * (world.x1 - world.x0);
       if (cy > 1835 && cx > 1250 && cx < 2560) continue;           // keep the path clear
-      const sz = 34 + (cy - 1830) * 0.36 * (0.35 + r() * 1.1);
+      const sz = 46 + (cy - 1830) * 0.5 * (0.4 + r() * 1.0);
       rocks.push({ cx, cy, sz });
     }
     for (let i = 0; i < 90; i++) {                                 // small stones
