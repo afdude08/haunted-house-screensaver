@@ -160,70 +160,97 @@
       }
       for (const p of this.pumpkins) this.drawPumpkin(g, p, t);
     }
-    /** Vector redraw of the classic study window: bookcases, a scholar in a dark cloak bent over a book, a candle, a carved chair. */
+    /** Vector redraw of the classic study window (sprite 8802): wardrobe, bookcases, the rim-lit scholar, a candle and a carved bench. */
     drawStudy(g, l, t, a) {
+      // Redrawn from the classic study window: three panes split by blue mullions. A wardrobe and a bookcase on the left, the scholar
+      // (a black cloak rim-lit in gold, head bowed, profile facing right) in the middle, a tall bookcase with a candlestick and a carved bench on the right.
       const { x, y, w: W, h: H } = l.w, u = W / 156, fl = 0.86 + 0.09 * Math.sin(t * 9.3) + 0.05 * Math.sin(t * 23.1 + 1) + 0.03 * Math.sin(t * 41);
-      if (!this.books) {
-        const r = HH.rng(77), pal = ['#6b2f1e', '#2f4a44', '#7c5a2a', '#43304f', '#8a6a30', '#25384a', '#5a2222', '#3e4a2c']; this.books = [];
-        for (const side of [0, 1]) for (let row = 0; row < 4; row++) {
-          let bx = 0; const maxX = side ? 0.34 : 0.32;
-          while (bx < maxX) { const bw = (0.018 + r() * 0.026), bh = 0.09 + r() * 0.05; this.books.push({ side, row, x: bx, w: bw, h: bh, c: pal[(r() * pal.length) | 0] }); bx += bw + 0.002; }
-        }
-      }
       const P = (fx, fy) => [x + fx * W, y + fy * H];
-      g.save(); g.clip(l.p); g.globalAlpha = a;
-      // back wall + panelling
-      let gr = g.createLinearGradient(0, y, 0, y + H); gr.addColorStop(0, '#1b1009'); gr.addColorStop(1, '#3d2611'); g.fillStyle = gr; g.fillRect(x, y, W, H);
-      g.fillStyle = '#26160b'; g.fillRect(x + 0.32 * W, y + 0.06 * H, 0.34 * W, 0.52 * H);                       // panel between the bookcases
-      g.strokeStyle = '#4b2f16'; g.lineWidth = 1.6 * u; g.strokeRect(x + 0.33 * W, y + 0.08 * H, 0.32 * W, 0.48 * H);
-      // bookcases (left and right), four shelves each
-      for (const side of [0, 1]) {
-        const bx0 = side ? x + 0.66 * W : x, bw = side ? 0.34 * W : 0.32 * W;
-        g.fillStyle = '#2b180a'; g.fillRect(bx0, y, bw, H);
-        for (let row = 0; row < 4; row++) {
-          const sy = y + (0.05 + row * 0.17) * H; g.fillStyle = '#4d3016'; g.fillRect(bx0, sy + 0.15 * H, bw, 0.018 * H);
+      const rect = (fx0, fy0, fx1, fy1, fill) => { g.fillStyle = fill; g.fillRect(x + fx0 * W, y + fy0 * H, (fx1 - fx0) * W, (fy1 - fy0) * H); };
+      const poly = (pts, fill) => { g.fillStyle = fill; g.beginPath(); pts.forEach((q, i) => { const p = P(q[0], q[1]); if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath(); g.fill(); };
+      const trace = (pts, close) => {                                  // path through the midpoints of the points = a smooth outline
+        const q = pts.map((f) => P(f[0], f[1])), n = q.length;
+        if (close) { g.moveTo((q[n - 1][0] + q[0][0]) / 2, (q[n - 1][1] + q[0][1]) / 2); for (let i = 0; i < n; i++) { const b = q[(i + 1) % n]; g.quadraticCurveTo(q[i][0], q[i][1], (q[i][0] + b[0]) / 2, (q[i][1] + b[1]) / 2); } }
+        else { g.moveTo(q[0][0], q[0][1]); for (let i = 1; i < n - 1; i++) g.quadraticCurveTo(q[i][0], q[i][1], (q[i][0] + q[i + 1][0]) / 2, (q[i][1] + q[i + 1][1]) / 2); g.lineTo(q[n - 1][0], q[n - 1][1]); }
+      };
+      const vgrad = (fy0, fy1, stops) => { const gr = g.createLinearGradient(0, y + fy0 * H, 0, y + fy1 * H); stops.forEach((s) => gr.addColorStop(s[0], s[1])); return gr; };
+      if (!this.books) {
+        const r = HH.rng(77), pal = ['#7a3a22', '#35524a', '#9a7030', '#4c3a5a', '#a67e38', '#2e4560', '#6a2a26', '#4e5a34', '#b49a62', '#5a6a78'];
+        this.books = [];
+        for (const [bx0, bx1, rows] of [[0.175, 0.30, [0.20, 0.35, 0.50]], [0.715, 0.965, [0.20, 0.34, 0.48]]]) for (const base of rows) {
+          let bx = bx0 + 0.006; while (bx < bx1 - 0.02) { const bw = 0.012 + r() * 0.02, bh = 0.07 + r() * 0.05; this.books.push({ x: bx, base, w: bw, h: bh, c: pal[(r() * pal.length) | 0], lean: r() < 0.08 }); bx += bw + 0.002; }
         }
       }
+      g.save(); g.clip(l.p); g.globalAlpha = a;
+      // ---- the room: dark wood, warm toward the floor
+      rect(0, 0, 1, 1, vgrad(0, 1, [[0, '#120a06'], [0.55, '#2a190c'], [0.8, '#3b230f'], [1, '#2a170a']]));
+      rect(0, 0, 1, 0.07, '#4a3321'); rect(0, 0.07, 1, 0.085, '#1a0f08');                                           // cornice
+      // left pane: a tall wardrobe door and a small bookcase
+      rect(0.01, 0.1, 0.17, 0.92, vgrad(0.1, 0.92, [[0, '#4a2f1e'], [1, '#2e1b10']]));
+      rect(0.03, 0.14, 0.15, 0.5, '#3b2416'); rect(0.03, 0.54, 0.15, 0.88, '#3b2416');
+      g.strokeStyle = '#5a3a24'; g.lineWidth = 0.8 * u; g.strokeRect(x + 0.03 * W, y + 0.14 * H, 0.12 * W, 0.36 * H); g.strokeRect(x + 0.03 * W, y + 0.54 * H, 0.12 * W, 0.34 * H);
+      rect(0.17, 0.12, 0.30, 0.64, '#150d07');
+      // right pane: tall bookcase
+      rect(0.70, 0.085, 0.985, 0.66, '#1b1008'); rect(0.935, 0.085, 0.985, 0.7, '#35210f');
+      for (const sy of [0.2, 0.35, 0.5, 0.64]) { rect(0.175, sy + 0.0, 0.30, sy + 0.015, '#4d3016'); rect(0.715, sy, 0.935, sy + 0.015, '#4d3016'); }
       for (const b of this.books) {
-        const bx0 = b.side ? x + 0.68 * W : x + 0.01 * W, base = y + (0.05 + b.row * 0.17 + 0.15) * H;
-        g.fillStyle = b.c; g.fillRect(bx0 + b.x * W, base - b.h * H, b.w * W, b.h * H);
-        g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(bx0 + b.x * W, base - b.h * H, b.w * W * 0.25, b.h * H);
+        g.fillStyle = b.c; const bx = x + b.x * W, by = y + (b.base - b.h) * H;
+        if (b.lean) { g.save(); g.translate(bx + b.w * W, y + b.base * H); g.rotate(-0.28); g.fillRect(-b.w * W, -b.h * H, b.w * W, b.h * H); g.restore(); }
+        else g.fillRect(bx, by, b.w * W, b.h * H);
+        g.fillStyle = 'rgba(0,0,0,0.38)'; g.fillRect(bx, by, b.w * W * 0.28, b.h * H);
+        g.fillStyle = 'rgba(255,215,140,0.35)'; g.fillRect(bx + b.w * W * 0.1, by + b.h * H * 0.18, b.w * W * 0.7, 0.8 * u);
       }
-      // desk
-      gr = g.createLinearGradient(0, y + 0.72 * H, 0, y + H); gr.addColorStop(0, '#9b6626'); gr.addColorStop(0.12, '#6a4318'); gr.addColorStop(1, '#2e1c0b');
-      g.fillStyle = gr; g.beginPath(); g.moveTo(x, y + 0.74 * H); g.lineTo(x + W, y + 0.74 * H); g.lineTo(x + W, y + H); g.lineTo(x, y + H); g.closePath(); g.fill();
-      // open book
-      g.fillStyle = '#d8c48c'; g.beginPath(); const b0 = P(0.36, 0.735), b1 = P(0.66, 0.735), b2 = P(0.69, 0.80), b3 = P(0.33, 0.80);
-      g.moveTo(b0[0], b0[1]); g.lineTo(b1[0], b1[1]); g.lineTo(b2[0], b2[1]); g.lineTo(b3[0], b3[1]); g.closePath(); g.fill();
-      g.strokeStyle = 'rgba(80,50,20,0.7)'; g.lineWidth = 1 * u; g.beginPath(); const m0 = P(0.51, 0.735), m1 = P(0.51, 0.80); g.moveTo(m0[0], m0[1]); g.lineTo(m1[0], m1[1]); g.stroke();
-      // carved chair (right)
-      g.fillStyle = '#8f5d24'; g.fillRect(x + 0.79 * W, y + 0.56 * H, 0.18 * W, 0.42 * H);
-      g.fillStyle = '#a56f2c'; g.fillRect(x + 0.78 * W, y + 0.54 * H, 0.20 * W, 0.045 * H);
-      g.fillStyle = '#1a0f06';
-      for (const cx of [0.845, 0.925]) { g.beginPath(); const c0 = P(cx, 0.62), c1 = P(cx, 0.88); g.moveTo(c0[0] - 3.4 * u, c0[1]); g.lineTo(c0[0] + 3.4 * u, c0[1]); g.quadraticCurveTo(c0[0] - 0.5 * u, (c0[1] + c1[1]) / 2, c1[0] + 4.2 * u, c1[1]); g.lineTo(c1[0] - 4.2 * u, c1[1]); g.quadraticCurveTo(c0[0] + 0.5 * u, (c0[1] + c1[1]) / 2, c0[0] - 3.4 * u, c0[1]); g.fill(); }
-      // candle on a brass stand
-      const cx = x + 0.72 * W, top = y + 0.44 * H;
-      g.fillStyle = '#b8892e'; g.beginPath(); g.ellipse(cx, y + 0.735 * H, 9 * u, 3.2 * u, 0, 0, TAU); g.fill(); g.fillRect(cx - 1.6 * u, top + 0.09 * H, 3.2 * u, 0.2 * H);
-      g.fillStyle = '#e6d9a8'; g.fillRect(cx - 3 * u, top + 0.02 * H, 6 * u, 0.1 * H);
-      const fh = (13 + 3 * Math.sin(t * 13) + 1.5 * Math.sin(t * 29)) * u, sway = Math.sin(t * 7.3) * 1.6 * u;
-      g.fillStyle = `rgba(255,120,20,${(0.95 * fl).toFixed(3)})`; g.beginPath(); g.moveTo(cx - 3.4 * u, top + 0.02 * H); g.quadraticCurveTo(cx - 3.4 * u, top - fh * 0.5, cx + sway, top - fh); g.quadraticCurveTo(cx + 3.4 * u, top - fh * 0.5, cx + 3.4 * u, top + 0.02 * H); g.closePath(); g.fill();
-      g.fillStyle = 'rgba(255,225,120,0.95)'; g.beginPath(); g.moveTo(cx - 1.7 * u, top + 0.02 * H); g.quadraticCurveTo(cx - 1.7 * u, top - fh * 0.3, cx + sway * 0.6, top - fh * 0.62); g.quadraticCurveTo(cx + 1.7 * u, top - fh * 0.3, cx + 1.7 * u, top + 0.02 * H); g.closePath(); g.fill();
-      // the scholar: a dark cloak, head bowed over the book, face and hand touched by gold candlelight
-      g.fillStyle = '#060409'; g.beginPath();
-      const pts = [[0.0, 1.0], [0.02, 0.7], [0.1, 0.5], [0.2, 0.34], [0.27, 0.22], [0.34, 0.15], [0.42, 0.14], [0.48, 0.18], [0.5, 0.26], [0.48, 0.33], [0.5, 0.4], [0.55, 0.5], [0.62, 0.6], [0.68, 0.66], [0.66, 0.72], [0.56, 0.72], [0.44, 0.7], [0.36, 0.78], [0.32, 1.0]];
-      pts.forEach((q, i) => { const p = P(q[0], q[1]); if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath(); g.fill();
-      g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = `rgba(232,166,36,${(0.95 * fl).toFixed(3)})`; g.lineWidth = 1.5 * u;
-      const rim = (arr) => { g.beginPath(); arr.forEach((q, i) => { const p = P(q[0], q[1]); if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.stroke(); };
-      rim([[0.42, 0.14], [0.47, 0.17], [0.51, 0.25], [0.485, 0.275], [0.5, 0.3], [0.47, 0.35], [0.5, 0.4]]);      // brow, nose, lips and beard
-      rim([[0.5, 0.42], [0.56, 0.5], [0.63, 0.6], [0.68, 0.66]]);                                                  // sleeve
-      rim([[0.56, 0.72], [0.66, 0.72]]);
-      // candle glow washing over the room
+      // middle pane: dark arched alcove behind the scholar
+      poly([[0.35, 0.085], [0.65, 0.085], [0.65, 0.5], [0.35, 0.5]], vgrad(0.085, 0.5, [[0, '#2a190d'], [1, '#1c1008']]));
+      g.fillStyle = '#4a3020'; g.beginPath(); const a0 = P(0.37, 0.4); g.moveTo(a0[0], a0[1]); const a1 = P(0.5, 0.0), a2 = P(0.63, 0.4); g.quadraticCurveTo(a1[0], a1[1], a2[0], a2[1]); g.lineTo(a2[0], y + 0.5 * H); g.lineTo(a0[0], y + 0.5 * H); g.closePath(); g.globalAlpha = a * 0.5; g.fill(); g.globalAlpha = a;
+      // floor + desk glowing amber in the candlelight
+      rect(0, 0.76, 1, 1, vgrad(0.76, 1, [[0, '#d99a2c'], [0.18, '#b9741c'], [0.6, '#7e4a16'], [1, '#4c2a0e']]));
+      rect(0, 0.74, 1, 0.765, '#f0b84a');
+      poly([[0.76, 0.93], [1.0, 0.84], [1.0, 1.0], [0.7, 1.0]], 'rgba(120,36,24,0.7)');                              // rug
+      g.strokeStyle = 'rgba(70,35,8,0.45)'; g.lineWidth = 0.7 * u;
+      for (let k = 1; k < 5; k++) { const p = P(0, 0.76 + k * 0.05), q = P(1, 0.76 + k * 0.05); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
+      // desk clutter: a teal cloth, open book, brass inkwell
+      poly([[0.45, 0.66], [0.64, 0.66], [0.66, 0.74], [0.44, 0.74]], '#356a62');
+      poly([[0.47, 0.64], [0.6, 0.64], [0.61, 0.69], [0.46, 0.69]], '#ddc88c'); rect(0.532, 0.64, 0.536, 0.69, 'rgba(80,50,20,0.7)');
+      g.fillStyle = '#c99a30'; g.beginPath(); g.ellipse(...P(0.43, 0.74), 3.2 * u, 2 * u, 0, 0, TAU); g.fill();
+      // carved bench (right)
+      rect(0.775, 0.62, 0.97, 0.7, '#d8a238'); rect(0.78, 0.7, 0.965, 0.77, '#c08a2c');
+      g.fillStyle = '#24130a';
+      for (const cx of [0.82, 0.87, 0.92]) { g.beginPath(); const c0 = P(cx, 0.635), c1 = P(cx, 0.69); g.moveTo(c0[0] - 2.4 * u, c0[1]); g.lineTo(c0[0] + 2.4 * u, c0[1]); g.quadraticCurveTo(c0[0] - 0.4 * u, (c0[1] + c1[1]) / 2, c1[0] + 3 * u, c1[1]); g.lineTo(c1[0] - 3 * u, c1[1]); g.quadraticCurveTo(c0[0] + 0.4 * u, (c0[1] + c1[1]) / 2, c0[0] - 2.4 * u, c0[1]); g.fill(); }
+      rect(0.775, 0.60, 0.97, 0.625, '#e8b44a'); rect(0.785, 0.77, 0.80, 0.9, '#8a5a1c'); rect(0.94, 0.77, 0.955, 0.9, '#8a5a1c');
+      // candle on a brass stand (right pane)
+      const cx = x + 0.785 * W, top = y + 0.36 * H;
+      g.fillStyle = '#d6a43a'; g.beginPath(); g.ellipse(cx, y + 0.585 * H, 8 * u, 2.6 * u, 0, 0, TAU); g.fill();
+      g.fillRect(cx - 1.5 * u, top + 0.06 * H, 3 * u, 0.17 * H); g.beginPath(); g.ellipse(cx, top + 0.1 * H, 3.6 * u, 1.6 * u, 0, 0, TAU); g.fill();
+      g.fillStyle = '#efe2b0'; g.fillRect(cx - 2.5 * u, top - 0.02 * H, 5 * u, 0.09 * H);
+      const fh = (9 + 2 * Math.sin(t * 13) + 1.5 * Math.sin(t * 29)) * u, sway = Math.sin(t * 7.3) * 1.5 * u, ft = top - 0.02 * H;
+      g.fillStyle = `rgba(230,50,20,${(0.95 * fl).toFixed(3)})`; g.beginPath(); g.moveTo(cx - 3.2 * u, ft); g.quadraticCurveTo(cx - 3.4 * u, ft - fh * 0.5, cx + sway, ft - fh); g.quadraticCurveTo(cx + 3.4 * u, ft - fh * 0.5, cx + 3.2 * u, ft); g.closePath(); g.fill();
+      g.fillStyle = `rgba(255,220,90,${(0.97 * fl).toFixed(3)})`; g.beginPath(); g.moveTo(cx - 1.7 * u, ft); g.quadraticCurveTo(cx - 1.7 * u, ft - fh * 0.3, cx + sway * 0.6, ft - fh * 0.62); g.quadraticCurveTo(cx + 1.7 * u, ft - fh * 0.3, cx + 1.7 * u, ft); g.closePath(); g.fill();
+      // ---- candle glow washing over the room
       g.globalCompositeOperation = 'lighter';
-      gr = g.createRadialGradient(cx, top - 6 * u, 2 * u, cx, top - 6 * u, W * 0.7); gr.addColorStop(0, `rgba(255,170,60,${(0.42 * fl).toFixed(3)})`); gr.addColorStop(1, 'rgba(255,140,40,0)');
+      let gr = g.createRadialGradient(cx, ft, 1.5 * u, cx, ft, W * 0.72); gr.addColorStop(0, `rgba(255,170,60,${(0.34 * fl).toFixed(3)})`); gr.addColorStop(1, 'rgba(255,140,40,0)');
       g.fillStyle = gr; g.fillRect(x, y, W, H);
       g.globalCompositeOperation = 'source-over';
+      // ---- the scholar: black cloak sweeping up from the lower left, bowed head and beard in profile, one hand resting on the desk
+      g.fillStyle = vgrad(0.1, 1, [[0, '#0a0608'], [1, '#020103']]); g.beginPath(); trace([[0.02, 1.0], [0.02, 0.86], [0.08, 0.68], [0.17, 0.52], [0.27, 0.4], [0.34, 0.35], [0.375, 0.29], [0.385, 0.2], [0.41, 0.15], [0.46, 0.125], [0.52, 0.125], [0.565, 0.15], [0.59, 0.2], [0.605, 0.27], [0.595, 0.31], [0.61, 0.335], [0.59, 0.37], [0.555, 0.385], [0.545, 0.43], [0.505, 0.47], [0.5, 0.52], [0.54, 0.57], [0.6, 0.57], [0.64, 0.545], [0.65, 0.6], [0.6, 0.66], [0.52, 0.69], [0.47, 0.72], [0.47, 0.8], [0.5, 0.86], [0.44, 0.9], [0.36, 0.88], [0.32, 0.95], [0.3, 1.0]], true); g.fill();
+      g.lineCap = 'round'; g.lineJoin = 'round'; const rimA = (0.96 * fl).toFixed(3);
+      const rim = (arr, w, col) => { g.strokeStyle = col || `rgba(242,178,40,${rimA})`; g.lineWidth = (w || 1.0) * u; g.beginPath(); trace(arr, false); g.stroke(); };
+      rim([[0.47, 0.13], [0.53, 0.13], [0.57, 0.16], [0.595, 0.21], [0.608, 0.27], [0.597, 0.31], [0.612, 0.335], [0.595, 0.365], [0.56, 0.385]]);   // brow, nose, lips, beard
+      rim([[0.52, 0.2], [0.55, 0.22], [0.57, 0.26]], 0.8);                                                                               // cheek and eye socket
+      rim([[0.56, 0.385], [0.545, 0.43], [0.505, 0.47], [0.5, 0.52], [0.54, 0.57]]);                                                       // chest and sleeve
+      rim([[0.54, 0.57], [0.6, 0.57], [0.64, 0.545]], 1.1);                                                                              // hand on the book
+      rim([[0.47, 0.72], [0.47, 0.8], [0.5, 0.86]], 0.8);                                                                                // knee
+      g.fillStyle = `rgba(255,214,110,${rimA})`; g.beginPath(); g.arc(...P(0.568, 0.245), 0.7 * u, 0, TAU); g.fill();
+      rim([[0.2, 0.62], [0.26, 0.74], [0.3, 0.9]], 0.7, 'rgba(150,90,20,0.35)'); rim([[0.38, 0.5], [0.4, 0.66], [0.43, 0.84]], 0.7, 'rgba(150,90,20,0.3)');   // folds of the cloak
+      rim([[0.385, 0.2], [0.41, 0.15], [0.46, 0.125]], 0.8, `rgba(190,130,30,${rimA})`);                                                  // hair
+      rim([[0.08, 0.68], [0.17, 0.52], [0.27, 0.4]], 0.8, 'rgba(160,100,24,0.55)');                                                         // back, only a hint of light
+      // blue mullions between the panes, as in the original
+      for (const [m0, m1] of [[0.30, 0.35], [0.648, 0.70]]) {
+        gr = g.createLinearGradient(x + m0 * W, 0, x + m1 * W, 0); gr.addColorStop(0, '#6b82c0'); gr.addColorStop(0.5, '#4d62a0'); gr.addColorStop(1, '#3a4a82');
+        g.fillStyle = gr; g.fillRect(x + m0 * W, y, (m1 - m0) * W, H);
+      }
       // darker edges so it feels like a deep room
-      gr = g.createLinearGradient(x, 0, x + W, 0); gr.addColorStop(0, 'rgba(0,0,0,0.45)'); gr.addColorStop(0.2, 'rgba(0,0,0,0)'); gr.addColorStop(0.8, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.4)');
+      gr = g.createLinearGradient(x, 0, x + W, 0); gr.addColorStop(0, 'rgba(0,0,0,0.4)'); gr.addColorStop(0.12, 'rgba(0,0,0,0)'); gr.addColorStop(0.9, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0.35)');
       g.fillStyle = gr; g.fillRect(x, y, W, H);
       g.restore(); g.globalAlpha = 1;
     }

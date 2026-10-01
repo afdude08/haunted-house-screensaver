@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>study test</title><style>html,body{margin:0;background:#222}canvas{display:block}</style></head>
+<body><canvas id="c" width="1200" height="1000"></canvas>
+<script src="../wwwroot/js/util.js"></script><script src="../wwwroot/js/config.js"></script><script src="../wwwroot/js/assets.js"></script>
+<script src="../wwwroot/js/scenery.js"></script><script src="../wwwroot/js/actors.js"></script>
+<script>
+  var g = document.getElementById('c').getContext('2d');
+  var L = HH.scenery.layout, glow = HH.assets.glow(256, [255, 190, 90], 0.9);
+  var hl = new HH.actors.HouseLights(L, glow);
+  var l = hl.lights.filter(function (q) { return q.study; })[0];
+  var s = 1100 / l.w.w; g.fillStyle = '#10151f'; g.fillRect(0, 0, 1200, 1000);
+  g.save(); g.scale(s, s); g.translate(-l.w.x + 40 / s, -l.w.y + 40 / s);
+  l.level = 1; g.globalAlpha = 1; hl.drawStudy(g, l, 3.1, 1);
+  g.globalAlpha = 1; g.strokeStyle = HH.scenery.TRIM; g.lineWidth = 3.5 * HH.scenery.K; g.stroke(l.m); g.lineWidth = 11; g.stroke(l.p);
+  g.restore();
+</script></body></html>
