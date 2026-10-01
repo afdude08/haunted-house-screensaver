@@ -69,16 +69,16 @@
   function siding(g, path, bb) {
     g.save(); g.clip(path);
     const gr = g.createLinearGradient(0, bb.y, 0, bb.y + bb.h);
-    gr.addColorStop(0, '#b6bcd9'); gr.addColorStop(1, '#787ea3');
+    gr.addColorStop(0, '#f1eeea'); gr.addColorStop(1, '#d0ccc9');
     g.fillStyle = gr; g.fillRect(bb.x, bb.y, bb.w, bb.h);
     const bh = 8.5, rj = HH.rng((bb.x * 31 + bb.y * 17) | 0);
     for (let yy = bb.y + 4, i = 0; yy < bb.y + bb.h; yy += bh, i++) {
-      g.fillStyle = i & 1 ? 'rgba(255,255,255,0.045)' : 'rgba(10,14,50,0.05)'; g.fillRect(bb.x, yy, bb.w, bh);          // alternate board tone
-      const bg = g.createLinearGradient(0, yy, 0, yy + bh); bg.addColorStop(0, 'rgba(255,255,255,0.10)'); bg.addColorStop(0.55, 'rgba(255,255,255,0)'); bg.addColorStop(1, 'rgba(10,14,60,0.20)');
+      g.fillStyle = i & 1 ? 'rgba(255,255,255,0.06)' : 'rgba(40,36,34,0.04)'; g.fillRect(bb.x, yy, bb.w, bh);          // alternate board tone
+      const bg = g.createLinearGradient(0, yy, 0, yy + bh); bg.addColorStop(0, 'rgba(255,255,255,0.14)'); bg.addColorStop(0.55, 'rgba(255,255,255,0)'); bg.addColorStop(1, 'rgba(60,56,62,0.20)');
       g.fillStyle = bg; g.fillRect(bb.x, yy, bb.w, bh);                                                                      // each board is lit on top, shaded underneath
-      g.fillStyle = 'rgba(24,30,72,0.42)'; g.fillRect(bb.x, yy + bh - 1.5, bb.w, 1.5);                                       // shadow line under the board
+      g.fillStyle = 'rgba(70,66,70,0.40)'; g.fillRect(bb.x, yy + bh - 1.5, bb.w, 1.5);                                       // shadow line under the board
       g.fillStyle = 'rgba(255,255,255,0.2)'; g.fillRect(bb.x, yy, bb.w, 0.7);                                                // highlight on the lip
-      for (let jx = bb.x + rj() * 90; jx < bb.x + bb.w; jx += 78 + rj() * 60) { g.fillStyle = 'rgba(20,26,64,0.22)'; g.fillRect(jx, yy, 0.8, bh - 1.5); }   // staggered butt joints
+      for (let jx = bb.x + rj() * 90; jx < bb.x + bb.w; jx += 78 + rj() * 60) { g.fillStyle = 'rgba(60,56,60,0.2)'; g.fillRect(jx, yy, 0.8, bh - 1.5); }   // staggered butt joints
     }
     if (DIM) { g.fillStyle = `rgba(4,8,30,${DIM})`; g.fillRect(bb.x, bb.y, bb.w, bb.h); }
     g.restore();
@@ -111,7 +111,7 @@
   function slate(g, path, bb, r) {
     g.save(); g.clip(path);
     const gr = g.createLinearGradient(bb.x, 0, bb.x + bb.w, 0);
-    gr.addColorStop(0, '#1e2340'); gr.addColorStop(1, '#333a5a');
+    gr.addColorStop(0, '#262a33'); gr.addColorStop(1, '#383d48');
     g.fillStyle = gr; g.fillRect(bb.x, bb.y, bb.w, bb.h);
     const rowH = 6, colW = 11;
     g.lineWidth = 1;
@@ -119,11 +119,11 @@
       const off = ri & 1 ? colW / 2 : 0;
       for (let x = bb.x - colW; x < bb.x + bb.w + colW; x += colW) {
         g.beginPath(); g.arc(x + off, y, colW / 2, 0, Math.PI); g.closePath();
-        g.fillStyle = `hsla(226,${16 + ((r() * 8) | 0)}%,${17 + r() * 9}%,0.55)`; g.fill();
-        g.strokeStyle = 'rgba(128,140,214,0.24)'; g.stroke();
+        g.fillStyle = `hsla(218,${7 + ((r() * 6) | 0)}%,${17 + r() * 10}%,0.6)`; g.fill();
+        g.strokeStyle = 'rgba(150,158,182,0.22)'; g.stroke();
       }
     }
-    g.strokeStyle = 'rgba(140,152,225,0.5)'; g.lineWidth = 1.6; g.stroke(path);                                    // lead flashing along the roof edges
+    g.strokeStyle = 'rgba(150,160,190,0.45)'; g.lineWidth = 1.6; g.stroke(path);                                    // lead flashing along the roof edges
     const sh = g.createLinearGradient(0, bb.y, 0, bb.y + bb.h); // soft shadow under the cornice above
     sh.addColorStop(0, 'rgba(0,0,20,0.35)'); sh.addColorStop(0.25, 'rgba(0,0,20,0)');
     g.fillStyle = sh; g.fillRect(bb.x, bb.y, bb.w, bb.h);
@@ -372,7 +372,7 @@
 
     // Draw fn(i) for the right-hand half, then mirrored (and slightly dimmed) for the left half.
     const sides = (fn) => {
-      g.save(); g.translate(2000, 0); g.scale(-1, 1); DIM = 0.15; fn(); DIM = 0; g.restore();
+      g.save(); g.translate(2000, 0); g.scale(-1, 1); DIM = 0.1; fn(); DIM = 0; g.restore();
       fn();
     };
 
@@ -462,18 +462,24 @@
 
     // ---- Front door with arched surround ----
     {
-      trimRect(g, 896, 788, 208, 30);            // hood band above the door
-      trimRect(g, 890, 782, 220, 8);
+      // Moulded hood over the door, as in the classic: a stepped, sloping ledge across the bay that rises in an arch above the doorway.
+      const band = (yTop, h, fill) => {
+        const top = (y) => [[898, y], [944, y]], pts = [];
+        const curve = (y, dir) => { const out = []; for (let i = 0; i <= 14; i++) { const t = i / 14, e = t * t * (3 - 2 * t); out.push([954 + (1000 - 954) * t, y - 27 * e]); } return dir > 0 ? out : out.map((q) => [2000 - q[0], q[1]]).reverse(); };
+        const upper = [[898, yTop], ...curve(yTop, 1), ...curve(yTop, -1), [1102, yTop]], lower = [[1102, yTop + h], ...curve(yTop + h, -1).reverse(), ...curve(yTop + h, 1).reverse(), [898, yTop + h]];
+        const path = poly(upper.concat(lower)); g.fillStyle = fill; g.fill(path); return path;
+      };
+      g.save(); g.translate(1000, 808); g.scale(1, 0.3); const sh = g.createRadialGradient(0, 0, 8, 0, 0, 110); sh.addColorStop(0, 'rgba(0,0,0,0.34)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = sh; g.beginPath(); g.arc(0, 0, 110, 0, TAU); g.fill(); g.restore();                                  // soft shadow thrown on the wall above
+      const slope = band(826, 6, '#232b4e'), face = band(832, 9, '#4b5993'), under = band(841, 8, '#7d8dc6');
+      for (const [pth, hi] of [[slope, 'rgba(160,175,235,0.35)'], [face, 'rgba(190,200,245,0.3)'], [under, 'rgba(230,236,255,0.4)']]) { g.strokeStyle = hi; g.lineWidth = 0.9; g.stroke(pth); }
+      for (const pth of [slope, face, under]) thinOutline(g, pth);
       const ring = S.shapePath({ shape: 'arch', x: 950, y: 830, w: 100, h: 152 });
-      g.strokeStyle = TRIM_HI; g.lineWidth = 9; g.stroke(ring); thinOutline(g, ring);
+      g.strokeStyle = '#dde1ee'; g.lineWidth = 9; g.stroke(ring); thinOutline(g, ring);
       const door = { shape: 'arch', x: 962, y: 842, w: 76, h: 140 };
       const dp = S.shapePath(door);
       g.fillStyle = '#05060f'; g.fill(dp);            // dark opening; the door leaf itself is animated (actors.js Door)
-      g.strokeStyle = TRIM_HI; g.lineWidth = 6; g.stroke(dp); thinOutline(g, dp);
-      trimRect(g, 938, 834, 10, 148); trimRect(g, 1052, 834, 10, 148);                              // pilasters
-      trimRect(g, 934, 826, 18, 7); trimRect(g, 1048, 826, 18, 7);                                   // their capitals
-      const key = poly([[991, 822], [1009, 822], [1013, 841], [987, 841]]); g.fillStyle = TRIM_HI; g.fill(key); thinOutline(g, key);   // keystone
-      for (const rx of [968, 1032]) { g.fillStyle = TRIM_LO; g.beginPath(); g.arc(rx, 838, 2.6, 0, TAU); g.fill(); }
+      g.strokeStyle = '#c4c9d8'; g.lineWidth = 6; g.stroke(dp); thinOutline(g, dp);
     }
 
     // ---- Steps ----

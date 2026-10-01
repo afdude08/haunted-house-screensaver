@@ -151,9 +151,7 @@
         g.globalCompositeOperation = 'source-over'; g.globalAlpha = f;
         if (l.study) this.drawStudy(g, l, t, l.level);
         else {
-          const gr = g.createLinearGradient(0, l.top, 0, l.top + l.h);
-          gr.addColorStop(0, '#fff0a0'); gr.addColorStop(0.55, '#ffd04a'); gr.addColorStop(1, '#f39a1e');
-          g.fillStyle = gr; g.fill(l.p);
+          g.fillStyle = l.w.shape === 'round' ? '#fff7c4' : '#ffff1e'; g.fill(l.p);          // flat bright yellow, as in the classic
         }
         g.globalAlpha = 1; g.strokeStyle = HH.scenery.TRIM; g.lineWidth = 3.5 * HH.scenery.K; g.stroke(l.m);
         g.lineWidth = 11; g.stroke(l.p);

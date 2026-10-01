@@ -45,6 +45,7 @@
         this.moon = HH.assets.moon(Math.round(Math.min(1400, HH.config.moon.radius * 2 * Math.max(1, s))));
         this.glowWhite = HH.assets.glow(512, [150, 180, 255], 0.36);
         this.glowWarm = HH.assets.glow(256, [255, 190, 90], 0.9);
+        this.glowYellow = HH.assets.glow(256, [255, 245, 70], 0.9);
         this.glowAmber = HH.assets.glow(64, [255, 170, 60], 1);
       }
       this.buildLayers();
@@ -79,7 +80,7 @@
       this.bats = new A.BatFlocks(world);
       this.sparks = new A.Sparks(this.glowAmber);
       this.witches = []; for (let i = 0; i < c.witches; i++) this.witches.push(new A.Witch(world, i, this.sparks, this.glowWarm));
-      this.lights = new A.HouseLights(L, this.glowWarm);
+      this.lights = new A.HouseLights(L, this.glowYellow);
       this.fogBack = new A.FogBank(world, c.fogBack, 'back');
       this.fogFront = new A.FogBank(world, c.fogFront, 'front');
       this.owl = new A.Owl(this.glowWarm);
