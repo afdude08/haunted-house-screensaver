@@ -12,6 +12,9 @@
     constructor(canvas) {
       this.canvas = canvas;
       this.g = canvas.getContext('2d', { alpha: false });
+      // If the GPU drops its textures (driver reset, memory pressure) the cached layers come back garbled: rebuild them all.
+      canvas.addEventListener('contextrestored', () => this.resize());
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) this.resize(); });
       this.t = 0; this.last = 0;
       this.fpsEl = document.getElementById('fps'); this.frames = 0; this.fpsT = 0;
       this.moon = null; this.glowWhite = null; this.glowWarm = null;

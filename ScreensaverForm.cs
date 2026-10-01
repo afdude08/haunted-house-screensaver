@@ -138,6 +138,13 @@ internal sealed class ScreensaverForm : Form
                 if (msg == "exit") RequestExit();
                 else if (msg == "splash") HideSplashSoon(150);   // the page has painted its own copy of the splash: hand over without a black gap
             };
+            wv.ProcessFailed += (_, e) =>
+            {
+                // A GPU / renderer crash can leave the canvas textures garbled: log it and start the page again.
+                Program.Log("webview process failed: " + e.ProcessFailedKind + " " + e.Reason);
+                if (e.ProcessFailedKind != CoreWebView2ProcessFailedKind.BrowserProcessExited && e.ProcessFailedKind != CoreWebView2ProcessFailedKind.UtilityProcessExited)
+                    BeginInvoke(new Action(() => { try { wv.Reload(); } catch (Exception ex) { Program.Log("reload failed: " + ex.Message); } }));
+            };
             wv.NavigationCompleted += (_, e) =>
             {
                 Program.Log("navigation completed: " + e.IsSuccess + " " + e.WebErrorStatus);
