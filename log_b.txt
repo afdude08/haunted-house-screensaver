@@ -1,0 +1,738 @@
+       0 --- Initialize
+       0 BEGIN
+       0 STATIC id=8219 at (-166,354) size=63x45 h=1000
+       0 STATIC id=8219 at (-127,365) size=63x45 h=1001
+       0 RELEASE h=1001 f=0
+       0 STATIC id=8219 at (-64,350) size=63x45 h=1002
+       0 RELEASE h=1002 f=0
+       0 STATIC id=8219 at (-15,369) size=63x45 h=1003
+       0 RELEASE h=1003 f=0
+       0 STATIC id=8219 at (63,362) size=63x45 h=1004
+       0 RELEASE h=1004 f=0
+       0 STATIC id=8219 at (100,367) size=63x45 h=1005
+       0 RELEASE h=1005 f=0
+       0 STATIC id=8219 at (171,352) size=63x45 h=1006
+       0 RELEASE h=1006 f=0
+       0 STATIC id=8219 at (217,329) size=63x45 h=1007
+       0 RELEASE h=1007 f=0
+       0 STATIC id=8219 at (249,345) size=63x45 h=1008
+       0 RELEASE h=1008 f=0
+       0 STATIC id=8219 at (-157,336) size=63x45 h=1009
+       0 RELEASE h=1009 f=0
+       0 STATIC id=8219 at (-68,349) size=63x45 h=1010
+       0 RELEASE h=1010 f=0
+       0 STATIC id=8219 at (-34,329) size=63x45 h=1011
+       0 RELEASE h=1011 f=0
+       0 STATIC id=8219 at (-7,346) size=63x45 h=1012
+       0 RELEASE h=1012 f=0
+       0 STATIC id=8219 at (53,354) size=63x45 h=1013
+       0 RELEASE h=1013 f=0
+       0 STATIC id=8219 at (117,356) size=63x45 h=1014
+       0 RELEASE h=1014 f=0
+       0 STATIC id=8219 at (154,358) size=63x45 h=1015
+       0 RELEASE h=1015 f=0
+       0 STATIC id=8219 at (209,344) size=63x45 h=1016
+       0 RELEASE h=1016 f=0
+       0 STATIC id=8219 at (239,356) size=63x45 h=1017
+       0 RELEASE h=1017 f=0
+       0 STATIC id=8219 at (315,365) size=63x45 h=1018
+       0 RELEASE h=1018 f=0
+       0 STATIC id=8219 at (154,408) size=63x45 h=1019
+       0 RELEASE h=1019 f=0
+       0 STATIC id=8219 at (236,427) size=63x45 h=1020
+       0 RELEASE h=1020 f=0
+       0 STATIC id=8219 at (323,436) size=63x45 h=1021
+       0 RELEASE h=1021 f=0
+       0 STATIC id=8219 at (383,401) size=63x45 h=1022
+       0 RELEASE h=1022 f=0
+       0 STATIC id=8219 at (439,405) size=63x45 h=1023
+       0 RELEASE h=1023 f=0
+       0 STATIC id=8219 at (520,404) size=63x45 h=1024
+       0 RELEASE h=1024 f=0
+       0 STATIC id=8219 at (596,432) size=63x45 h=1025
+       0 RELEASE h=1025 f=0
+       0 STATIC id=8219 at (184,439) size=63x45 h=1026
+       0 RELEASE h=1026 f=0
+       0 STATIC id=8219 at (249,412) size=63x45 h=1027
+       0 RELEASE h=1027 f=0
+       0 STATIC id=8219 at (292,408) size=63x45 h=1028
+       0 RELEASE h=1028 f=0
+       0 STATIC id=8219 at (371,396) size=63x45 h=1029
+       0 RELEASE h=1029 f=0
+       0 STATIC id=8219 at (421,399) size=63x45 h=1030
+       0 RELEASE h=1030 f=0
+       0 STATIC id=8219 at (490,397) size=63x45 h=1031
+       0 RELEASE h=1031 f=0
+       0 STATIC id=8219 at (517,436) size=63x45 h=1032
+       0 RELEASE h=1032 f=0
+       0 STATIC id=8219 at (561,407) size=63x45 h=1033
+       0 RELEASE h=1033 f=0
+       0 STATIC id=8219 at (295,383) size=63x45 h=1034
+       0 RELEASE h=1034 f=0
+       0 STATIC id=8219 at (374,384) size=63x45 h=1035
+       0 RELEASE h=1035 f=0
+       0 STATIC id=8219 at (431,361) size=63x45 h=1036
+       0 RELEASE h=1036 f=0
+       0 STATIC id=8219 at (504,373) size=63x45 h=1037
+       0 RELEASE h=1037 f=0
+       0 STATIC id=8219 at (559,394) size=63x45 h=1038
+       0 RELEASE h=1038 f=0
+       0 STATIC id=8219 at (632,356) size=63x45 h=1039
+       0 RELEASE h=1039 f=0
+       0 STATIC id=8219 at (696,369) size=63x45 h=1040
+       0 RELEASE h=1040 f=0
+       0 STATIC id=8219 at (304,379) size=63x45 h=1041
+       0 RELEASE h=1041 f=0
+       0 STATIC id=8219 at (367,368) size=63x45 h=1042
+       0 RELEASE h=1042 f=0
+       0 STATIC id=8219 at (403,362) size=63x45 h=1043
+       0 RELEASE h=1043 f=0
+       0 STATIC id=8219 at (456,388) size=63x45 h=1044
+       0 RELEASE h=1044 f=0
+       0 STATIC id=8219 at (515,396) size=63x45 h=1045
+       0 RELEASE h=1045 f=0
+       0 STATIC id=8219 at (589,367) size=63x45 h=1046
+       0 RELEASE h=1046 f=0
+       0 STATIC id=8219 at (626,381) size=63x45 h=1047
+       0 RELEASE h=1047 f=0
+       0 STATIC id=8219 at (683,354) size=63x45 h=1048
+       0 RELEASE h=1048 f=0
+       0 STATIC id=8219 at (537,432) size=63x45 h=1049
+       0 RELEASE h=1049 f=0
+       0 STATIC id=8219 at (573,452) size=63x45 h=1050
+       0 RELEASE h=1050 f=0
+       0 STATIC id=8219 at (608,450) size=63x45 h=1051
+       0 RELEASE h=1051 f=0
+       0 STATIC id=8219 at (678,423) size=63x45 h=1052
+       0 RELEASE h=1052 f=0
+       0 STATIC id=8219 at (731,413) size=63x45 h=1053
+       0 RELEASE h=1053 f=0
+       0 STATIC id=8219 at (818,440) size=63x45 h=1054
+       0 RELEASE h=1054 f=0
+       0 STATIC id=8219 at (854,449) size=63x45 h=1055
+       0 RELEASE h=1055 f=0
+       0 STATIC id=8219 at (932,436) size=63x45 h=1056
+       0 RELEASE h=1056 f=0
+       0 STATIC id=8219 at (505,418) size=63x45 h=1057
+       0 RELEASE h=1057 f=0
+       0 STATIC id=8219 at (583,431) size=63x45 h=1058
+       0 RELEASE h=1058 f=0
+       0 STATIC id=8219 at (619,432) size=63x45 h=1059
+       0 RELEASE h=1059 f=0
+       0 STATIC id=8219 at (692,428) size=63x45 h=1060
+       0 RELEASE h=1060 f=0
+       0 STATIC id=8219 at (736,435) size=63x45 h=1061
+       0 RELEASE h=1061 f=0
+       0 STATIC id=8219 at (805,444) size=63x45 h=1062
+       0 RELEASE h=1062 f=0
+       0 STATIC id=8219 at (877,431) size=63x45 h=1063
+       0 RELEASE h=1063 f=0
+       0 STATIC id=8219 at (911,426) size=63x45 h=1064
+       0 RELEASE h=1064 f=0
+       0 STATIC id=8219 at (234,409) size=63x45 h=1065
+       0 RELEASE h=1065 f=0
+       0 STATIC id=8219 at (293,437) size=63x45 h=1066
+       0 RELEASE h=1066 f=0
+       0 STATIC id=8219 at (346,412) size=63x45 h=1067
+       0 RELEASE h=1067 f=0
+       0 STATIC id=8219 at (432,449) size=63x45 h=1068
+       0 RELEASE h=1068 f=0
+       0 STATIC id=8219 at (493,423) size=63x45 h=1069
+       0 RELEASE h=1069 f=0
+       0 STATIC id=8219 at (549,424) size=63x45 h=1070
+       0 RELEASE h=1070 f=0
+       0 STATIC id=8219 at (629,422) size=63x45 h=1071
+       0 RELEASE h=1071 f=0
+       0 STATIC id=8219 at (210,420) size=63x45 h=1072
+       0 RELEASE h=1072 f=0
+       0 STATIC id=8219 at (298,421) size=63x45 h=1073
+       0 RELEASE h=1073 f=0
+       0 STATIC id=8219 at (371,433) size=63x45 h=1074
+       0 RELEASE h=1074 f=0
+       0 STATIC id=8219 at (410,442) size=63x45 h=1075
+       0 RELEASE h=1075 f=0
+       0 STATIC id=8219 at (489,425) size=63x45 h=1076
+       0 RELEASE h=1076 f=0
+       0 STATIC id=8219 at (547,448) size=63x45 h=1077
+       0 RELEASE h=1077 f=0
+       0 STATIC id=8219 at (575,452) size=63x45 h=1078
+       0 RELEASE h=1078 f=0
+       0 STATIC id=8219 at (638,410) size=63x45 h=1079
+       0 RELEASE h=1079 f=0
+       0 STATIC id=8219 at (-364,417) size=63x45 h=1080
+       0 RELEASE h=1080 f=0
+       0 STATIC id=8219 at (-284,437) size=63x45 h=1081
+       0 RELEASE h=1081 f=0
+       0 STATIC id=8219 at (-216,417) size=63x45 h=1082
+       0 RELEASE h=1082 f=0
+       0 STATIC id=8219 at (-136,414) size=63x45 h=1083
+       0 RELEASE h=1083 f=0
+       0 STATIC id=8219 at (-103,442) size=63x45 h=1084
+       0 RELEASE h=1084 f=0
+       0 STATIC id=8219 at (-57,451) size=63x45 h=1085
+       0 RELEASE h=1085 f=0
+       0 STATIC id=8219 at (-12,424) size=63x45 h=1086
+       0 RELEASE h=1086 f=0
+       0 STATIC id=8219 at (23,441) size=63x45 h=1087
+       0 RELEASE h=1087 f=0
+       0 STATIC id=8219 at (-345,440) size=63x45 h=1088
+       0 RELEASE h=1088 f=0
+       0 STATIC id=8219 at (-281,442) size=63x45 h=1089
+       0 RELEASE h=1089 f=0
+       0 STATIC id=8219 at (-239,415) size=63x45 h=1090
+       0 RELEASE h=1090 f=0
+       0 STATIC id=8219 at (-212,411) size=63x45 h=1091
+       0 RELEASE h=1091 f=0
+       0 STATIC id=8219 at (-135,447) size=63x45 h=1092
+       0 RELEASE h=1092 f=0
+       0 STATIC id=8219 at (-95,414) size=63x45 h=1093
+       0 RELEASE h=1093 f=0
+       0 STATIC id=8219 at (-34,409) size=63x45 h=1094
+       0 RELEASE h=1094 f=0
+       0 STATIC id=8219 at (0,429) size=63x45 h=1095
+       0 RELEASE h=1095 f=0
+       0 STATIC id=8219 at (74,439) size=63x45 h=1096
+       0 RELEASE h=1096 f=0
+       0 STATIC id=8219 at (619,363) size=63x45 h=1097
+       0 RELEASE h=1097 f=0
+       0 STATIC id=8219 at (673,369) size=63x45 h=1098
+       0 RELEASE h=1098 f=0
+       0 STATIC id=8219 at (743,373) size=63x45 h=1099
+       0 RELEASE h=1099 f=0
+       0 STATIC id=8219 at (797,370) size=63x45 h=1100
+       0 RELEASE h=1100 f=0
+       0 STATIC id=8219 at (860,383) size=63x45 h=1101
+       0 RELEASE h=1101 f=0
+       0 STATIC id=8219 at (926,367) size=63x45 h=1102
+       0 RELEASE h=1102 f=0
+       0 STATIC id=8219 at (984,403) size=63x45 h=1103
+       0 RELEASE h=1103 f=0
+       0 STATIC id=8219 at (1054,401) size=63x45 h=1104
+       0 RELEASE h=1104 f=0
+       0 STATIC id=8219 at (596,375) size=63x45 h=1105
+       0 RELEASE h=1105 f=0
+       0 STATIC id=8219 at (634,404) size=63x45 h=1106
+       0 RELEASE h=1106 f=0
+       0 STATIC id=8219 at (689,404) size=63x45 h=1107
+       0 RELEASE h=1107 f=0
+       0 STATIC id=8219 at (722,388) size=63x45 h=1108
+       0 RELEASE h=1108 f=0
+       0 STATIC id=8219 at (754,379) size=63x45 h=1109
+       0 RELEASE h=1109 f=0
+       0 STATIC id=8219 at (839,362) size=63x45 h=1110
+       0 RELEASE h=1110 f=0
+       0 STATIC id=8219 at (922,373) size=63x45 h=1111
+       0 RELEASE h=1111 f=0
+       0 STATIC id=8219 at (963,394) size=63x45 h=1112
+       0 RELEASE h=1112 f=0
+       0 STATIC id=8219 at (1015,369) size=63x45 h=1113
+       0 RELEASE h=1113 f=0
+       0 STATIC id=8219 at (-329,430) size=63x45 h=1114
+       0 RELEASE h=1114 f=0
+       0 STATIC id=8219 at (-274,423) size=63x45 h=1115
+       0 RELEASE h=1115 f=0
+       0 STATIC id=8219 at (-210,431) size=63x45 h=1116
+       0 RELEASE h=1116 f=0
+       0 STATIC id=8219 at (-130,440) size=63x45 h=1117
+       0 RELEASE h=1117 f=0
+       0 STATIC id=8219 at (-64,435) size=63x45 h=1118
+       0 RELEASE h=1118 f=0
+       0 STATIC id=8219 at (-2,419) size=63x45 h=1119
+       0 RELEASE h=1119 f=0
+       0 STATIC id=8219 at (36,436) size=63x45 h=1120
+       0 RELEASE h=1120 f=0
+       0 STATIC id=8219 at (97,443) size=63x45 h=1121
+       0 RELEASE h=1121 f=0
+       0 STATIC id=8219 at (-353,411) size=63x45 h=1122
+       0 RELEASE h=1122 f=0
+       0 STATIC id=8219 at (-288,434) size=63x45 h=1123
+       0 RELEASE h=1123 f=0
+       0 STATIC id=8219 at (-225,418) size=63x45 h=1124
+       0 RELEASE h=1124 f=0
+       0 STATIC id=8219 at (-167,406) size=63x45 h=1125
+       0 RELEASE h=1125 f=0
+       0 STATIC id=8219 at (-94,430) size=63x45 h=1126
+       0 RELEASE h=1126 f=0
+       0 STATIC id=8219 at (-28,434) size=63x45 h=1127
+       0 RELEASE h=1127 f=0
+       0 STATIC id=8219 at (49,409) size=63x45 h=1128
+       0 RELEASE h=1128 f=0
+       0 STATIC id=8219 at (-311,395) size=63x45 h=1129
+       0 RELEASE h=1129 f=0
+       0 STATIC id=8219 at (-227,383) size=63x45 h=1130
+       0 RELEASE h=1130 f=0
+       0 STATIC id=8219 at (-155,357) size=63x45 h=1131
+       0 RELEASE h=1131 f=0
+       0 STATIC id=8219 at (-86,399) size=63x45 h=1132
+       0 RELEASE h=1132 f=0
+       0 STATIC id=8219 at (-40,381) size=63x45 h=1133
+       0 RELEASE h=1133 f=0
+       0 STATIC id=8219 at (6,363) size=63x45 h=1134
+       0 RELEASE h=1134 f=0
+       0 STATIC id=8219 at (39,395) size=63x45 h=1135
+       0 RELEASE h=1135 f=0
+       0 STATIC id=8219 at (119,389) size=63x45 h=1136
+       0 RELEASE h=1136 f=0
+       0 STATIC id=8219 at (-338,370) size=63x45 h=1137
+       0 RELEASE h=1137 f=0
+       0 STATIC id=8219 at (-307,359) size=63x45 h=1138
+       0 RELEASE h=1138 f=0
+       0 STATIC id=8219 at (-240,392) size=63x45 h=1139
+       0 RELEASE h=1139 f=0
+       0 STATIC id=8219 at (-179,376) size=63x45 h=1140
+       0 RELEASE h=1140 f=0
+       0 STATIC id=8219 at (-127,369) size=63x45 h=1141
+       0 RELEASE h=1141 f=0
+       0 STATIC id=8219 at (-71,378) size=63x45 h=1142
+       0 RELEASE h=1142 f=0
+       0 STATIC id=8219 at (-35,370) size=63x45 h=1143
+       0 RELEASE h=1143 f=0
+       0 STATIC id=8219 at (38,370) size=63x45 h=1144
+       0 RELEASE h=1144 f=0
+       0 STATIC id=8219 at (117,399) size=63x45 h=1145
+       0 RELEASE h=1145 f=0
+       0 STATIC id=8218 at (-333,356) size=63x45 h=1146
+       0 STATIC id=8218 at (-295,366) size=63x45 h=1147
+       0 RELEASE h=1147 f=0
+       0 STATIC id=8218 at (-267,326) size=63x45 h=1148
+       0 RELEASE h=1148 f=0
+       0 STATIC id=8218 at (-198,347) size=63x45 h=1149
+       0 RELEASE h=1149 f=0
+       0 STATIC id=8218 at (-140,367) size=63x45 h=1150
+       0 RELEASE h=1150 f=0
+       0 STATIC id=8218 at (-116,363) size=63x45 h=1151
+       0 RELEASE h=1151 f=0
+       0 STATIC id=8218 at (-347,338) size=63x45 h=1152
+       0 RELEASE h=1152 f=0
+       0 STATIC id=8218 at (-321,346) size=63x45 h=1153
+       0 RELEASE h=1153 f=0
+       0 STATIC id=8218 at (-287,337) size=63x45 h=1154
+       0 RELEASE h=1154 f=0
+       0 STATIC id=8218 at (-210,348) size=63x45 h=1155
+       0 RELEASE h=1155 f=0
+       0 STATIC id=8218 at (-149,329) size=63x45 h=1156
+       0 RELEASE h=1156 f=0
+       0 STATIC id=8218 at (-98,341) size=63x45 h=1157
+       0 RELEASE h=1157 f=0
+       0 STATIC id=8218 at (36,414) size=63x45 h=1158
+       0 RELEASE h=1158 f=0
+       0 STATIC id=8218 at (88,396) size=63x45 h=1159
+       0 RELEASE h=1159 f=0
+       0 STATIC id=8218 at (151,402) size=63x45 h=1160
+       0 RELEASE h=1160 f=0
+       0 STATIC id=8218 at (209,396) size=63x45 h=1161
+       0 RELEASE h=1161 f=0
+       0 STATIC id=8218 at (229,410) size=63x45 h=1162
+       0 RELEASE h=1162 f=0
+       0 STATIC id=8218 at (255,407) size=63x45 h=1163
+       0 RELEASE h=1163 f=0
+       0 STATIC id=8218 at (329,401) size=63x45 h=1164
+       0 RELEASE h=1164 f=0
+       0 STATIC id=8218 at (52,401) size=63x45 h=1165
+       0 RELEASE h=1165 f=0
+       0 STATIC id=8218 at (95,414) size=63x45 h=1166
+       0 RELEASE h=1166 f=0
+       0 STATIC id=8218 at (149,395) size=63x45 h=1167
+       0 RELEASE h=1167 f=0
+       0 STATIC id=8218 at (229,407) size=63x45 h=1168
+       0 RELEASE h=1168 f=0
+       0 STATIC id=8218 at (260,395) size=63x45 h=1169
+       0 RELEASE h=1169 f=0
+       0 STATIC id=8218 at (288,412) size=63x45 h=1170
+       0 RELEASE h=1170 f=0
+       0 STATIC id=8218 at (-144,352) size=63x45 h=1171
+       0 RELEASE h=1171 f=0
+       0 STATIC id=8218 at (-123,339) size=63x45 h=1172
+       0 RELEASE h=1172 f=0
+       0 STATIC id=8218 at (-100,353) size=63x45 h=1173
+       0 RELEASE h=1173 f=0
+       0 STATIC id=8218 at (-72,363) size=63x45 h=1174
+       0 RELEASE h=1174 f=0
+       0 STATIC id=8218 at (2,351) size=63x45 h=1175
+       0 RELEASE h=1175 f=0
+       0 STATIC id=8218 at (67,363) size=63x45 h=1176
+       0 RELEASE h=1176 f=0
+       0 STATIC id=8218 at (-203,330) size=63x45 h=1177
+       0 RELEASE h=1177 f=0
+       0 STATIC id=8218 at (-139,352) size=63x45 h=1178
+       0 RELEASE h=1178 f=0
+       0 STATIC id=8218 at (-106,327) size=63x45 h=1179
+       0 RELEASE h=1179 f=0
+       0 STATIC id=8218 at (-76,353) size=63x45 h=1180
+       0 RELEASE h=1180 f=0
+       0 STATIC id=8218 at (-35,339) size=63x45 h=1181
+       0 RELEASE h=1181 f=0
+       0 STATIC id=8218 at (8,354) size=63x45 h=1182
+       0 RELEASE h=1182 f=0
+       0 STATIC id=8218 at (78,361) size=63x45 h=1183
+       0 RELEASE h=1183 f=0
+       0 STATIC id=8218 at (289,356) size=63x45 h=1184
+       0 RELEASE h=1184 f=0
+       0 STATIC id=8218 at (359,369) size=63x45 h=1185
+       0 RELEASE h=1185 f=0
+       0 STATIC id=8218 at (388,357) size=63x45 h=1186
+       0 RELEASE h=1186 f=0
+       0 STATIC id=8218 at (433,340) size=63x45 h=1187
+       0 RELEASE h=1187 f=0
+       0 STATIC id=8218 at (461,367) size=63x45 h=1188
+       0 RELEASE h=1188 f=0
+       0 STATIC id=8218 at (485,348) size=63x45 h=1189
+       0 RELEASE h=1189 f=0
+       0 STATIC id=8218 at (541,342) size=63x45 h=1190
+       0 RELEASE h=1190 f=0
+       0 STATIC id=8218 at (290,339) size=63x45 h=1191
+       0 RELEASE h=1191 f=0
+       0 STATIC id=8218 at (329,333) size=63x45 h=1192
+       0 RELEASE h=1192 f=0
+       0 STATIC id=8218 at (399,335) size=63x45 h=1193
+       0 RELEASE h=1193 f=0
+       0 STATIC id=8218 at (436,364) size=63x45 h=1194
+       0 RELEASE h=1194 f=0
+       0 STATIC id=8218 at (512,364) size=63x45 h=1195
+       0 RELEASE h=1195 f=0
+       0 STATIC id=8218 at (578,356) size=63x45 h=1196
+       0 RELEASE h=1196 f=0
+       0 STATIC id=8218 at (613,377) size=63x45 h=1197
+       0 RELEASE h=1197 f=0
+       0 STATIC id=8218 at (647,377) size=63x45 h=1198
+       0 RELEASE h=1198 f=0
+       0 STATIC id=8218 at (681,350) size=63x45 h=1199
+       0 RELEASE h=1199 f=0
+       0 STATIC id=8218 at (735,383) size=63x45 h=1200
+       0 RELEASE h=1200 f=0
+       0 STATIC id=8218 at (758,342) size=63x45 h=1201
+       0 RELEASE h=1201 f=0
+       0 STATIC id=8218 at (811,358) size=63x45 h=1202
+       0 RELEASE h=1202 f=0
+       0 STATIC id=8218 at (836,350) size=63x45 h=1203
+       0 RELEASE h=1203 f=0
+       0 STATIC id=8218 at (912,349) size=63x45 h=1204
+       0 RELEASE h=1204 f=0
+       0 STATIC id=8218 at (600,344) size=63x45 h=1205
+       0 RELEASE h=1205 f=0
+       0 STATIC id=8218 at (678,342) size=63x45 h=1206
+       0 RELEASE h=1206 f=0
+       0 STATIC id=8218 at (700,341) size=63x45 h=1207
+       0 RELEASE h=1207 f=0
+       0 STATIC id=8218 at (741,380) size=63x45 h=1208
+       0 RELEASE h=1208 f=0
+       0 STATIC id=8218 at (786,358) size=63x45 h=1209
+       0 RELEASE h=1209 f=0
+       0 STATIC id=8218 at (865,376) size=63x45 h=1210
+       0 RELEASE h=1210 f=0
+       0 STATIC id=8212 at (386,112) size=141x12 h=1211
+       0 STATIC id=8212 at (386,124) size=141x12 h=1212
+       0 RELEASE h=1212 f=0
+       0 STATIC id=8212 at (386,136) size=141x12 h=1213
+       0 RELEASE h=1213 f=0
+       0 STATIC id=8212 at (386,148) size=141x12 h=1214
+       0 RELEASE h=1214 f=0
+       0 STATIC id=8212 at (386,160) size=141x12 h=1215
+       0 RELEASE h=1215 f=0
+       0 STATIC id=8212 at (386,172) size=141x12 h=1216
+       0 RELEASE h=1216 f=0
+       0 STATIC id=8212 at (386,184) size=141x12 h=1217
+       0 RELEASE h=1217 f=0
+       0 STATIC id=8212 at (386,196) size=141x12 h=1218
+       0 RELEASE h=1218 f=0
+       0 STATIC id=8212 at (386,208) size=141x12 h=1219
+       0 RELEASE h=1219 f=0
+       0 STATIC id=8212 at (386,220) size=141x12 h=1220
+       0 RELEASE h=1220 f=0
+       0 STATIC id=8212 at (386,232) size=141x12 h=1221
+       0 RELEASE h=1221 f=0
+       0 STATIC id=8212 at (386,244) size=141x12 h=1222
+       0 RELEASE h=1222 f=0
+       0 STATIC id=8212 at (386,256) size=141x12 h=1223
+       0 RELEASE h=1223 f=0
+       0 STATIC id=8212 at (386,268) size=141x12 h=1224
+       0 RELEASE h=1224 f=0
+       0 STATIC id=8212 at (386,280) size=141x12 h=1225
+       0 RELEASE h=1225 f=0
+       0 STATIC id=8212 at (386,292) size=141x12 h=1226
+       0 RELEASE h=1226 f=0
+       0 STATIC id=8212 at (386,304) size=141x12 h=1227
+       0 RELEASE h=1227 f=0
+       0 STATIC id=8212 at (386,316) size=141x12 h=1228
+       0 RELEASE h=1228 f=0
+       0 STATIC id=8212 at (386,328) size=141x12 h=1229
+       0 RELEASE h=1229 f=0
+       0 STATIC id=8212 at (386,340) size=141x12 h=1230
+       0 RELEASE h=1230 f=0
+       0 STATIC id=8212 at (386,352) size=141x12 h=1231
+       0 RELEASE h=1231 f=0
+       0 STATIC id=8212 at (386,364) size=141x12 h=1232
+       0 RELEASE h=1232 f=0
+       0 STATIC id=8212 at (386,376) size=141x12 h=1233
+       0 RELEASE h=1233 f=0
+       0 STATIC id=8211 at (111,124) size=141x12 h=1234
+       0 STATIC id=8211 at (111,124) size=141x12 h=1235
+       0 RELEASE h=1235 f=0
+       0 STATIC id=8211 at (111,136) size=141x12 h=1236
+       0 RELEASE h=1236 f=0
+       0 STATIC id=8211 at (111,136) size=141x12 h=1237
+       0 RELEASE h=1237 f=0
+       0 STATIC id=8211 at (111,148) size=141x12 h=1238
+       0 RELEASE h=1238 f=0
+       0 STATIC id=8211 at (111,148) size=141x12 h=1239
+       0 RELEASE h=1239 f=0
+       0 STATIC id=8211 at (111,160) size=141x12 h=1240
+       0 RELEASE h=1240 f=0
+       0 STATIC id=8211 at (111,160) size=141x12 h=1241
+       0 RELEASE h=1241 f=0
+       0 STATIC id=8211 at (111,172) size=141x12 h=1242
+       0 RELEASE h=1242 f=0
+       0 STATIC id=8211 at (111,172) size=141x12 h=1243
+       0 RELEASE h=1243 f=0
+       0 STATIC id=8211 at (111,184) size=141x12 h=1244
+       0 RELEASE h=1244 f=0
+       0 STATIC id=8211 at (111,184) size=141x12 h=1245
+       0 RELEASE h=1245 f=0
+       0 STATIC id=8211 at (111,196) size=141x12 h=1246
+       0 RELEASE h=1246 f=0
+       0 STATIC id=8211 at (111,196) size=141x12 h=1247
+       0 RELEASE h=1247 f=0
+       0 STATIC id=8211 at (111,208) size=141x12 h=1248
+       0 RELEASE h=1248 f=0
+       0 STATIC id=8211 at (111,208) size=141x12 h=1249
+       0 RELEASE h=1249 f=0
+       0 STATIC id=8211 at (111,220) size=141x12 h=1250
+       0 RELEASE h=1250 f=0
+       0 STATIC id=8211 at (111,220) size=141x12 h=1251
+       0 RELEASE h=1251 f=0
+       0 STATIC id=8211 at (111,232) size=141x12 h=1252
+       0 RELEASE h=1252 f=0
+       0 STATIC id=8211 at (111,232) size=141x12 h=1253
+       0 RELEASE h=1253 f=0
+       0 STATIC id=8211 at (111,244) size=141x12 h=1254
+       0 RELEASE h=1254 f=0
+       0 STATIC id=8211 at (111,244) size=141x12 h=1255
+       0 RELEASE h=1255 f=0
+       0 STATIC id=8211 at (111,256) size=141x12 h=1256
+       0 RELEASE h=1256 f=0
+       0 STATIC id=8211 at (111,256) size=141x12 h=1257
+       0 RELEASE h=1257 f=0
+       0 STATIC id=8211 at (111,268) size=141x12 h=1258
+       0 RELEASE h=1258 f=0
+       0 STATIC id=8211 at (111,268) size=141x12 h=1259
+       0 RELEASE h=1259 f=0
+       0 STATIC id=8211 at (111,280) size=141x12 h=1260
+       0 RELEASE h=1260 f=0
+       0 STATIC id=8211 at (111,280) size=141x12 h=1261
+       0 RELEASE h=1261 f=0
+       0 STATIC id=8211 at (111,292) size=141x12 h=1262
+       0 RELEASE h=1262 f=0
+       0 STATIC id=8211 at (111,292) size=141x12 h=1263
+       0 RELEASE h=1263 f=0
+       0 STATIC id=8211 at (111,304) size=141x12 h=1264
+       0 RELEASE h=1264 f=0
+       0 STATIC id=8211 at (111,304) size=141x12 h=1265
+       0 RELEASE h=1265 f=0
+       0 STATIC id=8211 at (111,316) size=141x12 h=1266
+       0 RELEASE h=1266 f=0
+       0 STATIC id=8211 at (111,316) size=141x12 h=1267
+       0 RELEASE h=1267 f=0
+       0 STATIC id=8211 at (111,328) size=141x12 h=1268
+       0 RELEASE h=1268 f=0
+       0 STATIC id=8211 at (111,328) size=141x12 h=1269
+       0 RELEASE h=1269 f=0
+       0 STATIC id=8211 at (111,340) size=141x12 h=1270
+       0 RELEASE h=1270 f=0
+       0 STATIC id=8211 at (111,340) size=141x12 h=1271
+       0 RELEASE h=1271 f=0
+       0 STATIC id=8211 at (111,352) size=141x12 h=1272
+       0 RELEASE h=1272 f=0
+       0 STATIC id=8211 at (111,352) size=141x12 h=1273
+       0 RELEASE h=1273 f=0
+       0 STATIC id=8211 at (111,364) size=141x12 h=1274
+       0 RELEASE h=1274 f=0
+       0 STATIC id=8211 at (111,364) size=141x12 h=1275
+       0 RELEASE h=1275 f=0
+       0 STATIC id=8211 at (111,376) size=141x12 h=1276
+       0 RELEASE h=1276 f=0
+       0 STATIC id=8211 at (111,376) size=141x12 h=1277
+       0 RELEASE h=1277 f=0
+       0 STATIC id=8211 at (111,388) size=141x12 h=1278
+       0 RELEASE h=1278 f=0
+       0 STATIC id=8211 at (111,388) size=141x12 h=1279
+       0 RELEASE h=1279 f=0
+       0 RELEASE h=1000 f=0
+       0 RELEASE h=1146 f=0
+       0 RELEASE h=1211 f=0
+       0 RELEASE h=1234 f=0
+       0 CREATE h=1280 id=8220 size=13x13
+       0 HIDE h=1280 id=8220
+       0 MOVE h=1280 id=8220 -> (613,22) vis=False
+       0 CREATE h=1281 id=8222 size=13x13
+       0 HIDE h=1281 id=8222
+       0 MOVE h=1281 id=8222 -> (574,19) vis=False
+       0 CREATE h=1282 id=8216 size=110x110
+       0 SETFRAME h=1282 id=8216 frame=1
+       0 Slot13 h=1282 id=8216 z=0 pt=(0,0)
+       0 MOVE h=1282 id=8216 -> (-110,5) vis=False
+       0 STATICRECT id=8213 rect=(94,9,2032603263,2032615792)
+       0 STATICRECT id=8204 rect=(248,136,2032603263,2032615792)
+       0 STATICRECT id=8214 rect=(361,8,2032603263,2032615792)
+       0 STATICRECT id=8226 rect=(419,154,2032603263,2032615792)
+       0 STATICRECT id=8226 rect=(146,155,2032603263,2032615792)
+       0 STATICRECT id=8225 rect=(127,284,2032603263,2032615792)
+       0 STATICRECT id=8225 rect=(400,283,2032603263,2032615792)
+       0 STATICRECT id=8215 rect=(224,-16,2032603263,2032615792)
+       0 CREATE h=1283 id=8227 size=140x120
+       0 SETFRAME h=1283 id=8227 frame=0
+       0 Slot13 h=1283 id=8227 z=0 pt=(0,0)
+       0 MOVE h=1283 id=8227 -> (391,268) vis=False
+       0 CREATE h=1284 id=8217 size=33x56
+       0 SETFRAME h=1284 id=8217 frame=0
+       0 Slot13 h=1284 id=8217 z=0 pt=(0,0)
+       0 MOVE h=1284 id=8217 -> (487,280) vis=False
+       0 CREATE h=1285 id=8229 size=40x60
+       0 HIDE h=1285 id=8229
+       0 MOVE h=1285 id=8229 -> (173,52) vis=False
+       0 CREATE h=1286 id=8229 size=40x60
+       0 HIDE h=1286 id=8229
+       0 MOVE h=1286 id=8229 -> (424,51) vis=False
+       0 CREATE h=1287 id=8228 size=90x80
+       0 HIDE h=1287 id=8228
+       0 MOVE h=1287 id=8228 -> (137,145) vis=False
+       0 CREATE h=1288 id=8228 size=90x80
+       0 HIDE h=1288 id=8228
+       0 MOVE h=1288 id=8228 -> (411,144) vis=False
+       0 CREATE h=1289 id=8205 size=60x110
+       0 SETFRAME h=1289 id=8205 frame=1
+       0 Slot13 h=1289 id=8205 z=0 pt=(0,0)
+       0 MOVE h=1289 id=8205 -> (287,280) vis=False
+       0 CREATE h=1290 id=8202 size=99x82
+       0 SETFRAME h=1290 id=8202 frame=3
+       0 Slot13 h=1290 id=8202 z=0 pt=(0,0)
+       0 MOVE h=1290 id=8202 -> (132,289) vis=False
+       0 CREATE h=1291 id=8203 size=92x56
+       0 SHOW h=1291 id=8203
+       0 MOVE h=1291 id=8203 -> (-92,422) vis=True
+       0 STATICRECT id=8224 rect=(451,86,2032603263,2032615792)
+       0 STATICRECT id=8223 rect=(1,-108,2032603263,2032615792)
+       0 CREATE h=1292 id=8201 size=33x26
+       0 SHOW h=1292 id=8201
+       0 MOVE h=1292 id=8201 -> (640,45) vis=True
+       0 CREATE h=1293 id=8200 size=33x26
+       0 SHOW h=1293 id=8200
+       0 MOVE h=1293 id=8200 -> (-33,226) vis=True
+       0 --- DoDraw loop
+     990 SHOW h=1280 id=8220
+     990 SETFRAME h=1280 id=8220 frame=0
+     990 Slot13 h=1280 id=8220 z=0 pt=(613,22)
+     990 MOVE h=1280 id=8220 -> (613,22) vis=True
+     990 SHOW h=1281 id=8222
+     990 SETFRAME h=1281 id=8222 frame=0
+     990 Slot13 h=1281 id=8222 z=0 pt=(574,19)
+     990 MOVE h=1281 id=8222 -> (574,19) vis=True
+    1980 SETFRAME h=1284 id=8217 frame=1
+    1980 Slot13 h=1284 id=8217 z=0 pt=(487,280)
+    4950 SHOW h=1286 id=8229
+    4950 SETFRAME h=1286 id=8229 frame=1
+    4950 Slot13 h=1286 id=8229 z=0 pt=(424,51)
+    4950 MOVE h=1286 id=8229 -> (424,51) vis=True
+    7315 SETFRAME h=1283 id=8227 frame=1
+    7315 Slot13 h=1283 id=8227 z=0 pt=(391,268)
+    9955 SHOW h=1287 id=8228
+    9955 SETFRAME h=1287 id=8228 frame=0
+    9955 Slot13 h=1287 id=8228 z=0 pt=(137,145)
+    9955 MOVE h=1287 id=8228 -> (137,145) vis=True
+   14960 SHOW h=1285 id=8229
+   14960 SETFRAME h=1285 id=8229 frame=0
+   14960 Slot13 h=1285 id=8229 z=0 pt=(173,52)
+   14960 MOVE h=1285 id=8229 -> (173,52) vis=True
+   14960 SETFRAME h=1293 id=8200 frame=0
+   14960 Slot13 h=1293 id=8200 z=0 pt=(-33,226)
+   14960 MOVE h=1293 id=8200 -> (-33,226) vis=True
+   18425 SHOW h=1288 id=8228
+   18425 SETFRAME h=1288 id=8228 frame=1
+   18425 Slot13 h=1288 id=8228 z=0 pt=(411,144)
+   18425 MOVE h=1288 id=8228 -> (411,144) vis=True
+   30360 SETFRAME h=1292 id=8201 frame=0
+   30360 Slot13 h=1292 id=8201 z=0 pt=(640,45)
+   30360 MOVE h=1292 id=8201 -> (640,45) vis=True
+   55880 MOVE h=1292 id=8201 -> (640,45) vis=True
+   88715 MOVE h=1292 id=8201 -> (640,45) vis=True
+   90035 SETFRAME h=1291 id=8203 frame=0
+   90035 Slot13 h=1291 id=8203 z=0 pt=(-92,422)
+   90035 MOVE h=1291 id=8203 -> (-92,422) vis=True
+  114785 MOVE h=1292 id=8201 -> (640,45) vis=True
+  150040 MOVE h=1292 id=8201 -> (640,45) vis=True
+  178200 MOVE h=1292 id=8201 -> (640,45) vis=True
+  215545 MOVE h=1292 id=8201 -> (640,45) vis=True
+  243540 MOVE h=1292 id=8201 -> (640,45) vis=True
+  268895 MOVE h=1292 id=8201 -> (640,45) vis=True
+  293535 MOVE h=1292 id=8201 -> (640,45) vis=True
+  318395 MOVE h=1292 id=8201 -> (640,45) vis=True
+  341715 MOVE h=1292 id=8201 -> (640,45) vis=True
+  362560 MOVE h=1292 id=8201 -> (640,45) vis=True
+  391050 MOVE h=1292 id=8201 -> (640,45) vis=True
+  428395 MOVE h=1292 id=8201 -> (640,45) vis=True
+  455730 MOVE h=1292 id=8201 -> (640,45) vis=True
+  478115 MOVE h=1292 id=8201 -> (640,45) vis=True
+  506660 MOVE h=1292 id=8201 -> (640,45) vis=True
+  533500 MOVE h=1292 id=8201 -> (640,45) vis=True
+  573265 MOVE h=1292 id=8201 -> (640,45) vis=True
+  606980 MOVE h=1292 id=8201 -> (640,45) vis=True
+  641905 MOVE h=1292 id=8201 -> (640,45) vis=True
+  670340 MOVE h=1292 id=8201 -> (640,45) vis=True
+  698225 MOVE h=1292 id=8201 -> (640,45) vis=True
+  722975 MOVE h=1292 id=8201 -> (640,45) vis=True
+  755315 MOVE h=1292 id=8201 -> (640,45) vis=True
+  789195 MOVE h=1292 id=8201 -> (640,45) vis=True
+  818180 MOVE h=1292 id=8201 -> (640,45) vis=True
+  854920 MOVE h=1292 id=8201 -> (640,45) vis=True
+  882915 MOVE h=1292 id=8201 -> (640,45) vis=True
+  903265 MOVE h=1292 id=8201 -> (640,45) vis=True
+  928895 MOVE h=1292 id=8201 -> (640,45) vis=True
+  957990 MOVE h=1292 id=8201 -> (640,45) vis=True
+  989945 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1011340 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1047530 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1067715 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1106545 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1140865 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1175405 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1196360 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1224960 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1255705 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1276935 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1310155 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1344750 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1369775 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1390125 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1422740 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1459260 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1486595 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1510465 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1537800 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1565300 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1600555 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1638230 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1671065 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1703405 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1735030 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1766875 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1799985 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1825560 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1848055 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1876710 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1906465 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1934020 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1956020 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1987040 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2015695 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2041875 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2080760 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2105675 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2131415 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2154570 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2185425 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2223980 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2245265 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2277385 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2299935 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2331560 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2356585 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2383700 MOVE h=1292 id=8201 -> (640,45) vis=True

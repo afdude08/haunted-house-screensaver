@@ -1,0 +1,726 @@
+       0 --- DoDraw loop
+      20 SOUND 1 by id=8216
+      20 SETSEQ id=8216 seq=0
+      20 PLACE id=8216 step=0 at (-109,5) frame=0
+    1000 SHOW id=8220
+    1000 SETSEQ id=8220 seq=0
+    1000 PLACE id=8220 step=0 at (613,22) frame=0
+    1000 MOVE id=8220 to (613,22) vis=True
+    1000 SHOW id=8222
+    1000 SETSEQ id=8222 seq=0
+    1000 PLACE id=8222 step=0 at (574,19) frame=0
+    1000 MOVE id=8222 to (574,19) vis=True
+    1980 SETSEQ id=8217 seq=1
+    1980 PLACE id=8217 step=0 at (487,280) frame=1
+    4960 SHOW id=8229
+    4960 SETSEQ id=8229 seq=1
+    4960 PLACE id=8229 step=0 at (424,51) frame=0
+    4960 MOVE id=8229 to (424,51) vis=True
+    5060 SETSEQ id=8217 seq=0
+    5060 PLACE id=8217 step=0 at (487,280) frame=0
+    7320 SETSEQ id=8227 seq=1
+    7320 PLACE id=8227 step=0 at (391,268) frame=0
+    9960 SHOW id=8228
+    9960 SETSEQ id=8228 seq=0
+    9960 PLACE id=8228 step=0 at (137,145) frame=1
+    9960 MOVE id=8228 to (137,145) vis=True
+   11960 SETSEQ id=8205 seq=2
+   11960 PLACE id=8205 step=0 at (287,280) frame=0
+   11980 SOUND 2 by id=8205
+   11980 SETSEQ id=8205 seq=0
+   11980 PLACE id=8205 step=0 at (287,280) frame=0
+   13980 SETSEQ id=8205 seq=1
+   13980 PLACE id=8205 step=0 at (287,280) frame=0
+   14960 SHOW id=8229
+   14960 SETSEQ id=8229 seq=0
+   14960 PLACE id=8229 step=0 at (173,52) frame=1
+   14960 MOVE id=8229 to (173,52) vis=True
+   14960 SETSEQ id=8200 seq=0
+   14960 PLACE id=8200 step=0 at (-33,226) frame=0
+   14960 MOVE id=8200 to (-33,226) vis=True
+   15700 SETSEQ id=8220 seq=1
+   15700 PLACE id=8220 step=0 at (613,22) frame=1
+   18440 SHOW id=8228
+   18440 SETSEQ id=8228 seq=1
+   18440 PLACE id=8228 step=0 at (411,144) frame=0
+   18440 MOVE id=8228 to (411,144) vis=True
+   26220 HIDE id=8220
+   26220 SHOW id=8220
+   26220 SETSEQ id=8220 seq=0
+   26220 PLACE id=8220 step=0 at (613,22) frame=0
+   29960 SETSEQ id=8202 seq=0
+   29960 PLACE id=8202 step=0 at (132,289) frame=1
+   30360 SETSEQ id=8201 seq=0
+   30360 PLACE id=8201 step=0 at (640,45) frame=0
+   30360 MOVE id=8201 to (640,45) vis=True
+   30420 SETSEQ id=8202 seq=2
+   30420 PLACE id=8202 step=0 at (132,289) frame=4
+   32780 SETSEQ id=8202 seq=1
+   32780 PLACE id=8202 step=0 at (132,289) frame=3
+   33240 SETSEQ id=8202 seq=3
+   33240 PLACE id=8202 step=0 at (132,289) frame=0
+   35020 SETSEQ id=8217 seq=1
+   35020 PLACE id=8217 step=0 at (487,280) frame=1
+   36140 SETSEQ id=8217 seq=2
+   36140 PLACE id=8217 step=0 at (487,280) frame=1
+   36160 SOUND 3 by id=8217
+   36160 SETSEQ id=8217 seq=1
+   36160 PLACE id=8217 step=0 at (487,280) frame=1
+   39440 SETSEQ id=8217 seq=0
+   39440 PLACE id=8217 step=0 at (487,280) frame=0
+   41420 SETSEQ id=8217 seq=1
+   41420 PLACE id=8217 step=0 at (487,280) frame=1
+   42560 SETSEQ id=8220 seq=1
+   42560 PLACE id=8220 step=0 at (613,22) frame=1
+   44500 SETSEQ id=8217 seq=0
+   44500 PLACE id=8217 step=0 at (487,280) frame=0
+   51040 HIDE id=8220
+   51040 SHOW id=8220
+   51040 SETSEQ id=8220 seq=0
+   51040 PLACE id=8220 step=0 at (613,22) frame=0
+   53960 SETSEQ id=8229 seq=1
+   53960 PLACE id=8229 step=0 at (173,52) frame=0
+   54980 MOVE id=8200 to (-33,226) vis=True
+   63200 SETSEQ id=8202 seq=0
+   63200 PLACE id=8202 step=0 at (132,289) frame=1
+   63660 SETSEQ id=8202 seq=2
+   63660 PLACE id=8202 step=0 at (132,289) frame=4
+   65220 SETSEQ id=8220 seq=1
+   65220 PLACE id=8220 step=0 at (613,22) frame=1
+   66020 SETSEQ id=8202 seq=1
+   66020 PLACE id=8202 step=0 at (132,289) frame=3
+   66480 SETSEQ id=8202 seq=3
+   66480 PLACE id=8202 step=0 at (132,289) frame=0
+   72560 HIDE id=8220
+   72560 SHOW id=8220
+   72560 SETSEQ id=8220 seq=0
+   72560 PLACE id=8220 step=0 at (613,22) frame=0
+   74460 SETSEQ id=8217 seq=1
+   74460 PLACE id=8217 step=0 at (487,280) frame=1
+   75580 SETSEQ id=8217 seq=2
+   75580 PLACE id=8217 step=0 at (487,280) frame=1
+   75600 SOUND 3 by id=8217
+   75600 SETSEQ id=8217 seq=1
+   75600 PLACE id=8217 step=0 at (487,280) frame=1
+   76800 SETSEQ id=8205 seq=1
+   76800 PLACE id=8205 step=0 at (287,280) frame=0
+   78880 SETSEQ id=8217 seq=0
+   78880 PLACE id=8217 step=0 at (487,280) frame=0
+   80860 SETSEQ id=8217 seq=1
+   80860 PLACE id=8217 step=0 at (487,280) frame=1
+   83940 SETSEQ id=8217 seq=0
+   83940 PLACE id=8217 step=0 at (487,280) frame=0
+   88540 SETSEQ id=8220 seq=1
+   88540 PLACE id=8220 step=0 at (613,22) frame=1
+   88760 SETSEQ id=8205 seq=2
+   88760 PLACE id=8205 step=0 at (287,280) frame=0
+   88780 SOUND 2 by id=8205
+   88780 SETSEQ id=8205 seq=0
+   88780 PLACE id=8205 step=0 at (287,280) frame=0
+   90040 SETSEQ id=8203 seq=0
+   90040 PLACE id=8203 step=0 at (-92,422) frame=4
+   90040 MOVE id=8203 to (-92,422) vis=True
+   90260 MOVE id=8201 to (640,45) vis=True
+   90780 SETSEQ id=8205 seq=1
+   90780 PLACE id=8205 step=0 at (287,280) frame=0
+   94500 HIDE id=8220
+   94500 SHOW id=8220
+   94500 SETSEQ id=8220 seq=0
+   94500 PLACE id=8220 step=0 at (613,22) frame=0
+   96000 MOVE id=8200 to (-33,226) vis=True
+   96440 SETSEQ id=8202 seq=0
+   96440 PLACE id=8202 step=0 at (132,289) frame=1
+   96900 SETSEQ id=8202 seq=2
+   96900 PLACE id=8202 step=0 at (132,289) frame=4
+   99260 SETSEQ id=8202 seq=1
+   99260 PLACE id=8202 step=0 at (132,289) frame=3
+   99720 SETSEQ id=8202 seq=3
+   99720 PLACE id=8202 step=0 at (132,289) frame=0
+  101000 SETSEQ id=8220 seq=1
+  101000 PLACE id=8220 step=0 at (613,22) frame=1
+  108460 HIDE id=8220
+  108460 SHOW id=8220
+  108460 SETSEQ id=8220 seq=0
+  108460 PLACE id=8220 step=0 at (613,22) frame=0
+  113900 SETSEQ id=8217 seq=1
+  113900 PLACE id=8217 step=0 at (487,280) frame=1
+  115020 SETSEQ id=8217 seq=2
+  115020 PLACE id=8217 step=0 at (487,280) frame=1
+  115040 SOUND 3 by id=8217
+  115040 SETSEQ id=8217 seq=1
+  115040 PLACE id=8217 step=0 at (487,280) frame=1
+  118320 SETSEQ id=8217 seq=0
+  118320 PLACE id=8217 step=0 at (487,280) frame=0
+  120300 SETSEQ id=8217 seq=1
+  120300 PLACE id=8217 step=0 at (487,280) frame=1
+  121920 SETSEQ id=8220 seq=1
+  121920 PLACE id=8220 step=0 at (613,22) frame=1
+  123380 SETSEQ id=8217 seq=0
+  123380 PLACE id=8217 step=0 at (487,280) frame=0
+  128380 MOVE id=8200 to (-33,226) vis=True
+  128560 SETSEQ id=8229 seq=0
+  128560 PLACE id=8229 step=0 at (424,51) frame=1
+  129660 SETSEQ id=8228 seq=1
+  129660 PLACE id=8228 step=0 at (137,145) frame=0
+  129680 SETSEQ id=8202 seq=0
+  129680 PLACE id=8202 step=0 at (132,289) frame=1
+  130140 SETSEQ id=8202 seq=2
+  130140 PLACE id=8202 step=0 at (132,289) frame=4
+  132500 SETSEQ id=8202 seq=1
+  132500 PLACE id=8202 step=0 at (132,289) frame=3
+  132540 SETSEQ id=8227 seq=0
+  132540 PLACE id=8227 step=0 at (391,268) frame=1
+  132960 SETSEQ id=8202 seq=3
+  132960 PLACE id=8202 step=0 at (132,289) frame=0
+  133160 HIDE id=8220
+  133160 SHOW id=8220
+  133160 SETSEQ id=8220 seq=0
+  133160 PLACE id=8220 step=0 at (613,22) frame=0
+  135020 MOVE id=8203 to (-92,422) vis=True
+  138100 SETSEQ id=8227 seq=1
+  138100 PLACE id=8227 step=0 at (391,268) frame=0
+  144940 SETSEQ id=8220 seq=1
+  144940 PLACE id=8220 step=0 at (613,22) frame=1
+  145160 SETSEQ id=8228 seq=0
+  145160 PLACE id=8228 step=0 at (411,144) frame=1
+  146920 MOVE id=8201 to (640,45) vis=True
+  153340 SETSEQ id=8217 seq=1
+  153340 PLACE id=8217 step=0 at (487,280) frame=1
+  153480 HIDE id=8220
+  153480 SHOW id=8220
+  153480 SETSEQ id=8220 seq=0
+  153480 PLACE id=8220 step=0 at (613,22) frame=0
+  154460 SETSEQ id=8217 seq=2
+  154460 PLACE id=8217 step=0 at (487,280) frame=1
+  154480 SOUND 3 by id=8217
+  154480 SETSEQ id=8217 seq=1
+  154480 PLACE id=8217 step=0 at (487,280) frame=1
+  155300 SETSEQ id=8205 seq=1
+  155300 PLACE id=8205 step=0 at (287,280) frame=0
+  157760 SETSEQ id=8217 seq=0
+  157760 PLACE id=8217 step=0 at (487,280) frame=0
+  159740 SETSEQ id=8217 seq=1
+  159740 PLACE id=8217 step=0 at (487,280) frame=1
+  162320 SETSEQ id=8220 seq=1
+  162320 PLACE id=8220 step=0 at (613,22) frame=1
+  162420 MOVE id=8200 to (-33,226) vis=True
+  162820 SETSEQ id=8217 seq=0
+  162820 PLACE id=8217 step=0 at (487,280) frame=0
+  162920 SETSEQ id=8202 seq=0
+  162920 PLACE id=8202 step=0 at (132,289) frame=1
+  163380 SETSEQ id=8202 seq=2
+  163380 PLACE id=8202 step=0 at (132,289) frame=4
+  165740 SETSEQ id=8202 seq=1
+  165740 PLACE id=8202 step=0 at (132,289) frame=3
+  166200 SETSEQ id=8202 seq=3
+  166200 PLACE id=8202 step=0 at (132,289) frame=0
+  167240 SETSEQ id=8205 seq=2
+  167240 PLACE id=8205 step=0 at (287,280) frame=0
+  167260 SOUND 2 by id=8205
+  167260 SETSEQ id=8205 seq=0
+  167260 PLACE id=8205 step=0 at (287,280) frame=0
+  169260 SETSEQ id=8205 seq=1
+  169260 PLACE id=8205 step=0 at (287,280) frame=0
+  171880 HIDE id=8220
+  171880 SHOW id=8220
+  171880 SETSEQ id=8220 seq=0
+  171880 PLACE id=8220 step=0 at (613,22) frame=0
+  186300 SETSEQ id=8220 seq=1
+  186300 PLACE id=8220 step=0 at (613,22) frame=1
+  188560 HIDE id=8229
+  188560 SHOW id=8229
+  188560 SETSEQ id=8229 seq=0
+  188560 PLACE id=8229 step=0 at (173,52) frame=1
+  190780 MOVE id=8203 to (-92,422) vis=True
+  192780 SETSEQ id=8217 seq=1
+  192780 PLACE id=8217 step=0 at (487,280) frame=1
+  193900 SETSEQ id=8217 seq=2
+  193900 PLACE id=8217 step=0 at (487,280) frame=1
+  193920 SOUND 3 by id=8217
+  193920 SETSEQ id=8217 seq=1
+  193920 PLACE id=8217 step=0 at (487,280) frame=1
+  196160 SETSEQ id=8202 seq=0
+  196160 PLACE id=8202 step=0 at (132,289) frame=1
+  196400 HIDE id=8220
+  196400 SHOW id=8220
+  196400 SETSEQ id=8220 seq=0
+  196400 PLACE id=8220 step=0 at (613,22) frame=0
+  196620 SETSEQ id=8202 seq=2
+  196620 PLACE id=8202 step=0 at (132,289) frame=4
+  197200 SETSEQ id=8217 seq=0
+  197200 PLACE id=8217 step=0 at (487,280) frame=0
+  198980 SETSEQ id=8202 seq=1
+  198980 PLACE id=8202 step=0 at (132,289) frame=3
+  199180 SETSEQ id=8217 seq=1
+  199180 PLACE id=8217 step=0 at (487,280) frame=1
+  199440 SETSEQ id=8202 seq=3
+  199440 PLACE id=8202 step=0 at (132,289) frame=0
+  202260 SETSEQ id=8217 seq=0
+  202260 PLACE id=8217 step=0 at (487,280) frame=0
+  205060 MOVE id=8201 to (640,45) vis=True
+  206620 SETSEQ id=8220 seq=1
+  206620 PLACE id=8220 step=0 at (613,22) frame=1
+  208340 MOVE id=8200 to (-33,226) vis=True
+  214360 HIDE id=8228
+  214360 SHOW id=8228
+  214360 SETSEQ id=8228 seq=1
+  214360 PLACE id=8228 step=0 at (411,144) frame=0
+  214440 HIDE id=8220
+  214440 SHOW id=8220
+  214440 SETSEQ id=8220 seq=0
+  214440 PLACE id=8220 step=0 at (613,22) frame=0
+  222020 SETSEQ id=8205 seq=1
+  222020 PLACE id=8205 step=0 at (287,280) frame=0
+  222080 SETSEQ id=8220 seq=1
+  222080 PLACE id=8220 step=0 at (613,22) frame=1
+  223260 SETSEQ id=8229 seq=1
+  223260 PLACE id=8229 step=0 at (173,52) frame=0
+  224360 HIDE id=8228
+  224360 SHOW id=8228
+  224360 SETSEQ id=8228 seq=0
+  224360 PLACE id=8228 step=0 at (137,145) frame=1
+  227580 MOVE id=8203 to (-92,422) vis=True
+  229400 SETSEQ id=8202 seq=0
+  229400 PLACE id=8202 step=0 at (132,289) frame=1
+  229860 SETSEQ id=8202 seq=2
+  229860 PLACE id=8202 step=0 at (132,289) frame=4
+  230140 HIDE id=8220
+  230140 SHOW id=8220
+  230140 SETSEQ id=8220 seq=0
+  230140 PLACE id=8220 step=0 at (613,22) frame=0
+  232220 SETSEQ id=8217 seq=1
+  232220 PLACE id=8217 step=0 at (487,280) frame=1
+  232220 SETSEQ id=8202 seq=1
+  232220 PLACE id=8202 step=0 at (132,289) frame=3
+  232680 SETSEQ id=8202 seq=3
+  232680 PLACE id=8202 step=0 at (132,289) frame=0
+  233340 SETSEQ id=8217 seq=2
+  233340 PLACE id=8217 step=0 at (487,280) frame=1
+  233360 SOUND 3 by id=8217
+  233360 SETSEQ id=8217 seq=1
+  233360 PLACE id=8217 step=0 at (487,280) frame=1
+  233960 SETSEQ id=8205 seq=2
+  233960 PLACE id=8205 step=0 at (287,280) frame=0
+  233980 SOUND 2 by id=8205
+  233980 SETSEQ id=8205 seq=0
+  233980 PLACE id=8205 step=0 at (287,280) frame=0
+  235980 SETSEQ id=8205 seq=1
+  235980 PLACE id=8205 step=0 at (287,280) frame=0
+  236640 SETSEQ id=8217 seq=0
+  236640 PLACE id=8217 step=0 at (487,280) frame=0
+  238620 SETSEQ id=8217 seq=1
+  238620 PLACE id=8217 step=0 at (487,280) frame=1
+  240540 SETSEQ id=8220 seq=1
+  240540 PLACE id=8220 step=0 at (613,22) frame=1
+  241700 SETSEQ id=8217 seq=0
+  241700 PLACE id=8217 step=0 at (487,280) frame=0
+  244020 HIDE id=8229
+  244020 SHOW id=8229
+  244020 SETSEQ id=8229 seq=1
+  244020 PLACE id=8229 step=0 at (424,51) frame=0
+  246880 MOVE id=8200 to (-33,226) vis=True
+  247420 MOVE id=8201 to (640,45) vis=True
+  249020 HIDE id=8220
+  249020 SHOW id=8220
+  249020 SETSEQ id=8220 seq=0
+  249020 PLACE id=8220 step=0 at (613,22) frame=0
+  262640 SETSEQ id=8202 seq=0
+  262640 PLACE id=8202 step=0 at (132,289) frame=1
+  263100 SETSEQ id=8202 seq=2
+  263100 PLACE id=8202 step=0 at (132,289) frame=4
+  263740 SETSEQ id=8220 seq=1
+  263740 PLACE id=8220 step=0 at (613,22) frame=1
+  265460 SETSEQ id=8202 seq=1
+  265460 PLACE id=8202 step=0 at (132,289) frame=3
+  265920 SETSEQ id=8202 seq=3
+  265920 PLACE id=8202 step=0 at (132,289) frame=0
+  271660 SETSEQ id=8217 seq=1
+  271660 PLACE id=8217 step=0 at (487,280) frame=1
+  272780 SETSEQ id=8217 seq=2
+  272780 PLACE id=8217 step=0 at (487,280) frame=1
+  272800 SOUND 3 by id=8217
+  272800 SETSEQ id=8217 seq=1
+  272800 PLACE id=8217 step=0 at (487,280) frame=1
+  274860 HIDE id=8220
+  274860 SHOW id=8220
+  274860 SETSEQ id=8220 seq=0
+  274860 PLACE id=8220 step=0 at (613,22) frame=0
+  276080 SETSEQ id=8217 seq=0
+  276080 PLACE id=8217 step=0 at (487,280) frame=0
+  278060 SETSEQ id=8217 seq=1
+  278060 PLACE id=8217 step=0 at (487,280) frame=1
+  281140 SETSEQ id=8217 seq=0
+  281140 PLACE id=8217 step=0 at (487,280) frame=0
+  284240 SETSEQ id=8220 seq=1
+  284240 PLACE id=8220 step=0 at (613,22) frame=1
+  290980 SETSEQ id=8205 seq=1
+  290980 PLACE id=8205 step=0 at (287,280) frame=0
+  292180 HIDE id=8220
+  292180 SHOW id=8220
+  292180 SETSEQ id=8220 seq=0
+  292180 PLACE id=8220 step=0 at (613,22) frame=0
+  292320 MOVE id=8203 to (-92,422) vis=True
+  293680 MOVE id=8200 to (-33,226) vis=True
+  295880 SETSEQ id=8202 seq=0
+  295880 PLACE id=8202 step=0 at (132,289) frame=1
+  296340 SETSEQ id=8202 seq=2
+  296340 PLACE id=8202 step=0 at (132,289) frame=4
+  298700 SETSEQ id=8202 seq=1
+  298700 PLACE id=8202 step=0 at (132,289) frame=3
+  299160 SETSEQ id=8202 seq=3
+  299160 PLACE id=8202 step=0 at (132,289) frame=0
+  301240 MOVE id=8216 to (-110,5) vis=False
+  301240 SETSEQ id=8216 seq=1
+  301240 PLACE id=8216 step=0 at (-110,5) frame=0
+  301240 SOUND 1 by id=8216
+  301240 SETSEQ id=8216 seq=0
+  301240 PLACE id=8216 step=0 at (-109,5) frame=0
+  302340 SETSEQ id=8220 seq=1
+  302340 PLACE id=8220 step=0 at (613,22) frame=1
+  302960 SETSEQ id=8205 seq=2
+  302960 PLACE id=8205 step=0 at (287,280) frame=0
+  302980 SOUND 2 by id=8205
+  302980 SETSEQ id=8205 seq=0
+  302980 PLACE id=8205 step=0 at (287,280) frame=0
+  303280 SETSEQ id=8227 seq=0
+  303280 PLACE id=8227 step=0 at (391,268) frame=1
+  304980 SETSEQ id=8205 seq=1
+  304980 PLACE id=8205 step=0 at (287,280) frame=0
+  307260 MOVE id=8201 to (640,45) vis=True
+  309840 SETSEQ id=8227 seq=1
+  309840 PLACE id=8227 step=0 at (391,268) frame=0
+  311100 SETSEQ id=8217 seq=1
+  311100 PLACE id=8217 step=0 at (487,280) frame=1
+  312220 SETSEQ id=8217 seq=2
+  312220 PLACE id=8217 step=0 at (487,280) frame=1
+  312240 SOUND 3 by id=8217
+  312240 SETSEQ id=8217 seq=1
+  312240 PLACE id=8217 step=0 at (487,280) frame=1
+  313340 HIDE id=8229
+  313340 SHOW id=8229
+  313340 SETSEQ id=8229 seq=0
+  313340 PLACE id=8229 step=0 at (173,52) frame=1
+  313580 HIDE id=8220
+  313580 SHOW id=8220
+  313580 SETSEQ id=8220 seq=0
+  313580 PLACE id=8220 step=0 at (613,22) frame=0
+  315520 SETSEQ id=8217 seq=0
+  315520 PLACE id=8217 step=0 at (487,280) frame=0
+  317500 SETSEQ id=8217 seq=1
+  317500 PLACE id=8217 step=0 at (487,280) frame=1
+  318240 SETSEQ id=8228 seq=0
+  318240 PLACE id=8228 step=0 at (411,144) frame=1
+  320580 SETSEQ id=8217 seq=0
+  320580 PLACE id=8217 step=0 at (487,280) frame=0
+  328900 SETSEQ id=8220 seq=1
+  328900 PLACE id=8220 step=0 at (613,22) frame=1
+  329120 SETSEQ id=8202 seq=0
+  329120 PLACE id=8202 step=0 at (132,289) frame=1
+  329580 SETSEQ id=8202 seq=2
+  329580 PLACE id=8202 step=0 at (132,289) frame=4
+  331940 SETSEQ id=8202 seq=1
+  331940 PLACE id=8202 step=0 at (132,289) frame=3
+  332400 SETSEQ id=8202 seq=3
+  332400 PLACE id=8202 step=0 at (132,289) frame=0
+  337940 MOVE id=8200 to (-33,226) vis=True
+  338020 SETSEQ id=8228 seq=1
+  338020 PLACE id=8228 step=0 at (137,145) frame=0
+  339240 HIDE id=8220
+  339240 SHOW id=8220
+  339240 SETSEQ id=8220 seq=0
+  339240 PLACE id=8220 step=0 at (613,22) frame=0
+  348020 SETSEQ id=8220 seq=1
+  348020 PLACE id=8220 step=0 at (613,22) frame=1
+  348040 SETSEQ id=8229 seq=1
+  348040 PLACE id=8229 step=0 at (173,52) frame=0
+  350540 SETSEQ id=8217 seq=1
+  350540 PLACE id=8217 step=0 at (487,280) frame=1
+  351660 SETSEQ id=8217 seq=2
+  351660 PLACE id=8217 step=0 at (487,280) frame=1
+  351680 SOUND 3 by id=8217
+  351680 SETSEQ id=8217 seq=1
+  351680 PLACE id=8217 step=0 at (487,280) frame=1
+  352100 MOVE id=8203 to (-92,422) vis=True
+  354960 SETSEQ id=8217 seq=0
+  354960 PLACE id=8217 step=0 at (487,280) frame=0
+  356940 SETSEQ id=8217 seq=1
+  356940 PLACE id=8217 step=0 at (487,280) frame=1
+  357820 HIDE id=8220
+  357820 SHOW id=8220
+  357820 SETSEQ id=8220 seq=0
+  357820 PLACE id=8220 step=0 at (613,22) frame=0
+  357980 MOVE id=8201 to (640,45) vis=True
+  359380 SETSEQ id=8205 seq=1
+  359380 PLACE id=8205 step=0 at (287,280) frame=0
+  360020 SETSEQ id=8217 seq=0
+  360020 PLACE id=8217 step=0 at (487,280) frame=0
+  362360 SETSEQ id=8202 seq=0
+  362360 PLACE id=8202 step=0 at (132,289) frame=1
+  362820 SETSEQ id=8202 seq=2
+  362820 PLACE id=8202 step=0 at (132,289) frame=4
+  365180 SETSEQ id=8202 seq=1
+  365180 PLACE id=8202 step=0 at (132,289) frame=3
+  365640 SETSEQ id=8202 seq=3
+  365640 PLACE id=8202 step=0 at (132,289) frame=0
+  371360 SETSEQ id=8205 seq=2
+  371360 PLACE id=8205 step=0 at (287,280) frame=0
+  371380 SOUND 2 by id=8205
+  371380 SETSEQ id=8205 seq=0
+  371380 PLACE id=8205 step=0 at (287,280) frame=0
+  373320 SETSEQ id=8220 seq=1
+  373320 PLACE id=8220 step=0 at (613,22) frame=1
+  373380 SETSEQ id=8205 seq=1
+  373380 PLACE id=8205 step=0 at (287,280) frame=0
+  382760 SETSEQ id=8229 seq=0
+  382760 PLACE id=8229 step=0 at (424,51) frame=1
+  385040 HIDE id=8220
+  385040 SHOW id=8220
+  385040 SETSEQ id=8220 seq=0
+  385040 PLACE id=8220 step=0 at (613,22) frame=0
+  385340 MOVE id=8200 to (-33,226) vis=True
+  386120 HIDE id=8228
+  386120 SHOW id=8228
+  386120 SETSEQ id=8228 seq=1
+  386120 PLACE id=8228 step=0 at (411,144) frame=0
+  389980 SETSEQ id=8217 seq=1
+  389980 PLACE id=8217 step=0 at (487,280) frame=1
+  391100 SETSEQ id=8217 seq=2
+  391100 PLACE id=8217 step=0 at (487,280) frame=1
+  391120 SOUND 3 by id=8217
+  391120 SETSEQ id=8217 seq=1
+  391120 PLACE id=8217 step=0 at (487,280) frame=1
+  394400 SETSEQ id=8217 seq=0
+  394400 PLACE id=8217 step=0 at (487,280) frame=0
+  395600 SETSEQ id=8202 seq=0
+  395600 PLACE id=8202 step=0 at (132,289) frame=1
+  396060 SETSEQ id=8202 seq=2
+  396060 PLACE id=8202 step=0 at (132,289) frame=4
+  396380 SETSEQ id=8217 seq=1
+  396380 PLACE id=8217 step=0 at (487,280) frame=1
+  398420 SETSEQ id=8202 seq=1
+  398420 PLACE id=8202 step=0 at (132,289) frame=3
+  398560 SETSEQ id=8220 seq=1
+  398560 PLACE id=8220 step=0 at (613,22) frame=1
+  398880 SETSEQ id=8202 seq=3
+  398880 PLACE id=8202 step=0 at (132,289) frame=0
+  399460 SETSEQ id=8217 seq=0
+  399460 PLACE id=8217 step=0 at (487,280) frame=0
+  401160 MOVE id=8201 to (640,45) vis=True
+  409620 HIDE id=8220
+  409620 SHOW id=8220
+  409620 SETSEQ id=8220 seq=0
+  409620 PLACE id=8220 step=0 at (613,22) frame=0
+  422840 SETSEQ id=8220 seq=1
+  422840 PLACE id=8220 step=0 at (613,22) frame=1
+  424560 HIDE id=8228
+  424560 SHOW id=8228
+  424560 SETSEQ id=8228 seq=0
+  424560 PLACE id=8228 step=0 at (137,145) frame=1
+  426460 MOVE id=8200 to (-33,226) vis=True
+  428840 SETSEQ id=8202 seq=0
+  428840 PLACE id=8202 step=0 at (132,289) frame=1
+  429300 SETSEQ id=8202 seq=2
+  429300 PLACE id=8202 step=0 at (132,289) frame=4
+  429420 SETSEQ id=8217 seq=1
+  429420 PLACE id=8217 step=0 at (487,280) frame=1
+  430540 SETSEQ id=8217 seq=2
+  430540 PLACE id=8217 step=0 at (487,280) frame=1
+  430560 SOUND 3 by id=8217
+  430560 SETSEQ id=8217 seq=1
+  430560 PLACE id=8217 step=0 at (487,280) frame=1
+  431660 SETSEQ id=8202 seq=1
+  431660 PLACE id=8202 step=0 at (132,289) frame=3
+  432120 SETSEQ id=8202 seq=3
+  432120 PLACE id=8202 step=0 at (132,289) frame=0
+  433540 HIDE id=8220
+  433540 SHOW id=8220
+  433540 SETSEQ id=8220 seq=0
+  433540 PLACE id=8220 step=0 at (613,22) frame=0
+  433840 SETSEQ id=8217 seq=0
+  433840 PLACE id=8217 step=0 at (487,280) frame=0
+  435820 SETSEQ id=8217 seq=1
+  435820 PLACE id=8217 step=0 at (487,280) frame=1
+  438900 SETSEQ id=8217 seq=0
+  438900 PLACE id=8217 step=0 at (487,280) frame=0
+  441260 MOVE id=8203 to (-92,422) vis=True
+  443300 SETSEQ id=8205 seq=1
+  443300 PLACE id=8205 step=0 at (287,280) frame=0
+  451380 SETSEQ id=8220 seq=1
+  451380 PLACE id=8220 step=0 at (613,22) frame=1
+  452860 MOVE id=8201 to (640,45) vis=True
+  455240 SETSEQ id=8205 seq=2
+  455240 PLACE id=8205 step=0 at (287,280) frame=0
+  455260 SOUND 2 by id=8205
+  455260 SETSEQ id=8205 seq=0
+  455260 PLACE id=8205 step=0 at (287,280) frame=0
+  456300 SETSEQ id=8227 seq=0
+  456300 PLACE id=8227 step=0 at (391,268) frame=1
+  457260 SETSEQ id=8205 seq=1
+  457260 PLACE id=8205 step=0 at (287,280) frame=0
+  458080 MOVE id=8203 to (-92,422) vis=True
+  459620 MOVE id=8200 to (-33,226) vis=True
+  462080 SETSEQ id=8202 seq=0
+  462080 PLACE id=8202 step=0 at (132,289) frame=1
+  462540 SETSEQ id=8202 seq=2
+  462540 PLACE id=8202 step=0 at (132,289) frame=4
+  462680 HIDE id=8220
+  462680 SHOW id=8220
+  462680 SETSEQ id=8220 seq=0
+  462680 PLACE id=8220 step=0 at (613,22) frame=0
+  464900 SETSEQ id=8202 seq=1
+  464900 PLACE id=8202 step=0 at (132,289) frame=3
+  465360 SETSEQ id=8202 seq=3
+  465360 PLACE id=8202 step=0 at (132,289) frame=0
+  465500 SETSEQ id=8227 seq=1
+  465500 PLACE id=8227 step=0 at (391,268) frame=0
+  468860 SETSEQ id=8217 seq=1
+  468860 PLACE id=8217 step=0 at (487,280) frame=1
+  469980 SETSEQ id=8217 seq=2
+  469980 PLACE id=8217 step=0 at (487,280) frame=1
+  470000 SOUND 3 by id=8217
+  470000 SETSEQ id=8217 seq=1
+  470000 PLACE id=8217 step=0 at (487,280) frame=1
+  473280 SETSEQ id=8217 seq=0
+  473280 PLACE id=8217 step=0 at (487,280) frame=0
+  475260 SETSEQ id=8217 seq=1
+  475260 PLACE id=8217 step=0 at (487,280) frame=1
+  475980 HIDE id=8229
+  475980 SHOW id=8229
+  475980 SETSEQ id=8229 seq=0
+  475980 PLACE id=8229 step=0 at (173,52) frame=1
+  478240 SETSEQ id=8220 seq=1
+  478240 PLACE id=8220 step=0 at (613,22) frame=1
+  478340 SETSEQ id=8217 seq=0
+  478340 PLACE id=8217 step=0 at (487,280) frame=0
+  490140 HIDE id=8220
+  490140 SHOW id=8220
+  490140 SETSEQ id=8220 seq=0
+  490140 PLACE id=8220 step=0 at (613,22) frame=0
+  493020 MOVE id=8201 to (640,45) vis=True
+  495320 SETSEQ id=8202 seq=0
+  495320 PLACE id=8202 step=0 at (132,289) frame=1
+  495780 SETSEQ id=8202 seq=2
+  495780 PLACE id=8202 step=0 at (132,289) frame=4
+  498140 SETSEQ id=8202 seq=1
+  498140 PLACE id=8202 step=0 at (132,289) frame=3
+  498600 SETSEQ id=8202 seq=3
+  498600 PLACE id=8202 step=0 at (132,289) frame=0
+  499720 HIDE id=8229
+  499720 SHOW id=8229
+  499720 SETSEQ id=8229 seq=1
+  499720 PLACE id=8229 step=0 at (424,51) frame=0
+  505640 MOVE id=8200 to (-33,226) vis=True
+  507080 SETSEQ id=8220 seq=1
+  507080 PLACE id=8220 step=0 at (613,22) frame=1
+  508300 SETSEQ id=8217 seq=1
+  508300 PLACE id=8217 step=0 at (487,280) frame=1
+  509420 SETSEQ id=8217 seq=2
+  509420 PLACE id=8217 step=0 at (487,280) frame=1
+  509440 SOUND 3 by id=8217
+  509440 SETSEQ id=8217 seq=1
+  509440 PLACE id=8217 step=0 at (487,280) frame=1
+  512720 SETSEQ id=8217 seq=0
+  512720 PLACE id=8217 step=0 at (487,280) frame=0
+  513220 HIDE id=8220
+  513220 SHOW id=8220
+  513220 SETSEQ id=8220 seq=0
+  513220 PLACE id=8220 step=0 at (613,22) frame=0
+  514200 SETSEQ id=8205 seq=1
+  514200 PLACE id=8205 step=0 at (287,280) frame=0
+  514700 SETSEQ id=8217 seq=1
+  514700 PLACE id=8217 step=0 at (487,280) frame=1
+  516160 MOVE id=8203 to (-92,422) vis=True
+  517780 SETSEQ id=8217 seq=0
+  517780 PLACE id=8217 step=0 at (487,280) frame=0
+  520460 SETSEQ id=8228 seq=1
+  520460 PLACE id=8228 step=0 at (137,145) frame=0
+  526160 SETSEQ id=8205 seq=2
+  526160 PLACE id=8205 step=0 at (287,280) frame=0
+  526180 SOUND 2 by id=8205
+  526180 SETSEQ id=8205 seq=0
+  526180 PLACE id=8205 step=0 at (287,280) frame=0
+  527520 SETSEQ id=8220 seq=1
+  527520 PLACE id=8220 step=0 at (613,22) frame=1
+  528180 SETSEQ id=8205 seq=1
+  528180 PLACE id=8205 step=0 at (287,280) frame=0
+  528500 SETSEQ id=8229 seq=1
+  528500 PLACE id=8229 step=0 at (173,52) frame=0
+  528560 SETSEQ id=8202 seq=0
+  528560 PLACE id=8202 step=0 at (132,289) frame=1
+  529020 SETSEQ id=8202 seq=2
+  529020 PLACE id=8202 step=0 at (132,289) frame=4
+  531380 SETSEQ id=8202 seq=1
+  531380 PLACE id=8202 step=0 at (132,289) frame=3
+  531840 SETSEQ id=8202 seq=3
+  531840 PLACE id=8202 step=0 at (132,289) frame=0
+  533900 HIDE id=8220
+  533900 SHOW id=8220
+  533900 SETSEQ id=8220 seq=0
+  533900 PLACE id=8220 step=0 at (613,22) frame=0
+  538880 MOVE id=8203 to (-92,422) vis=True
+  540940 SETSEQ id=8222 seq=1
+  540940 PLACE id=8222 step=0 at (574,19) frame=1
+  543020 MOVE id=8200 to (-33,226) vis=True
+  544780 MOVE id=8201 to (640,45) vis=True
+  547740 SETSEQ id=8217 seq=1
+  547740 PLACE id=8217 step=0 at (487,280) frame=1
+  548860 SETSEQ id=8217 seq=2
+  548860 PLACE id=8217 step=0 at (487,280) frame=1
+  548880 SOUND 3 by id=8217
+  548880 SETSEQ id=8217 seq=1
+  548880 PLACE id=8217 step=0 at (487,280) frame=1
+  549040 SETSEQ id=8220 seq=1
+  549040 PLACE id=8220 step=0 at (613,22) frame=1
+  552160 SETSEQ id=8217 seq=0
+  552160 PLACE id=8217 step=0 at (487,280) frame=0
+  554140 SETSEQ id=8217 seq=1
+  554140 PLACE id=8217 step=0 at (487,280) frame=1
+  555760 SETSEQ id=8228 seq=0
+  555760 PLACE id=8228 step=0 at (411,144) frame=1
+  557220 SETSEQ id=8217 seq=0
+  557220 PLACE id=8217 step=0 at (487,280) frame=0
+  559560 HIDE id=8220
+  559560 SHOW id=8220
+  559560 SETSEQ id=8220 seq=0
+  559560 PLACE id=8220 step=0 at (613,22) frame=0
+  561800 SETSEQ id=8202 seq=0
+  561800 PLACE id=8202 step=0 at (132,289) frame=1
+  562260 SETSEQ id=8202 seq=2
+  562260 PLACE id=8202 step=0 at (132,289) frame=4
+  564620 SETSEQ id=8202 seq=1
+  564620 PLACE id=8202 step=0 at (132,289) frame=3
+  565080 SETSEQ id=8202 seq=3
+  565080 PLACE id=8202 step=0 at (132,289) frame=0
+  568160 SETSEQ id=8220 seq=1
+  568160 PLACE id=8220 step=0 at (613,22) frame=1
+  575080 MOVE id=8200 to (-33,226) vis=True
+  580060 HIDE id=8220
+  580060 SHOW id=8220
+  580060 SETSEQ id=8220 seq=0
+  580060 PLACE id=8220 step=0 at (613,22) frame=0
+  587180 SETSEQ id=8217 seq=1
+  587180 PLACE id=8217 step=0 at (487,280) frame=1
+  588300 SETSEQ id=8217 seq=2
+  588300 PLACE id=8217 step=0 at (487,280) frame=1
+  588320 SOUND 3 by id=8217
+  588320 SETSEQ id=8217 seq=1
+  588320 PLACE id=8217 step=0 at (487,280) frame=1
+  590980 MOVE id=8201 to (640,45) vis=True
+  591600 SETSEQ id=8217 seq=0
+  591600 PLACE id=8217 step=0 at (487,280) frame=0
+  592080 SETSEQ id=8220 seq=1
+  592080 PLACE id=8220 step=0 at (613,22) frame=1
+  593580 SETSEQ id=8217 seq=1
+  593580 PLACE id=8217 step=0 at (487,280) frame=1
+  595040 SETSEQ id=8202 seq=0
+  595040 PLACE id=8202 step=0 at (132,289) frame=1
+  595460 SETSEQ id=8205 seq=1
+  595460 PLACE id=8205 step=0 at (287,280) frame=0
+  595500 SETSEQ id=8202 seq=2
+  595500 PLACE id=8202 step=0 at (132,289) frame=4
+  596660 SETSEQ id=8217 seq=0
+  596660 PLACE id=8217 step=0 at (487,280) frame=0
+  597860 SETSEQ id=8202 seq=1
+  597860 PLACE id=8202 step=0 at (132,289) frame=3
+  598320 SETSEQ id=8202 seq=3
+  598320 PLACE id=8202 step=0 at (132,289) frame=0
