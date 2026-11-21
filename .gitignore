@@ -1,0 +1,6 @@
+bin/
+obj/
+dist/
+_net8_backup/
+*.user
+.vs/
