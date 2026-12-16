@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>MysteryPacked</AssemblyName>
+    <RootNamespace>MysteryPacked</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The original screensaver and its three DLLs, carried inside this one file. -->
+    <EmbeddedResource Include="payload\*" LogicalName="payload/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
