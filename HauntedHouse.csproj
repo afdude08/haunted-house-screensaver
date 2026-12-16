@@ -11,6 +11,8 @@
     <Version>1.0.0</Version>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- packed\ and research\ are separate projects with their own entry points: keep their sources out of this build. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);packed\**;research\**;original\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>

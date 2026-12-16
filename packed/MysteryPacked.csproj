@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <!-- The original screensaver and its three DLLs, carried inside this one file. -->
-    <EmbeddedResource Include="payload\*" LogicalName="payload/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\original\*" LogicalName="payload/%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>
