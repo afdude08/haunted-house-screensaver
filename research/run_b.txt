@@ -1,0 +1,119 @@
+       0 --- DoDraw loop
+     990 SHOW h=1280 id=8220
+     990 SETFRAME h=1280 id=8220 frame=0
+     990 Slot13 h=1280 id=8220 z=0 pt=(613,22)
+     990 MOVE h=1280 id=8220 -> (613,22) vis=True
+     990 SHOW h=1281 id=8222
+     990 SETFRAME h=1281 id=8222 frame=0
+     990 Slot13 h=1281 id=8222 z=0 pt=(574,19)
+     990 MOVE h=1281 id=8222 -> (574,19) vis=True
+    1980 SETFRAME h=1284 id=8217 frame=1
+    1980 Slot13 h=1284 id=8217 z=0 pt=(487,280)
+    4950 SHOW h=1286 id=8229
+    4950 SETFRAME h=1286 id=8229 frame=1
+    4950 Slot13 h=1286 id=8229 z=0 pt=(424,51)
+    4950 MOVE h=1286 id=8229 -> (424,51) vis=True
+    7315 SETFRAME h=1283 id=8227 frame=1
+    7315 Slot13 h=1283 id=8227 z=0 pt=(391,268)
+    9955 SHOW h=1287 id=8228
+    9955 SETFRAME h=1287 id=8228 frame=0
+    9955 Slot13 h=1287 id=8228 z=0 pt=(137,145)
+    9955 MOVE h=1287 id=8228 -> (137,145) vis=True
+   14960 SHOW h=1285 id=8229
+   14960 SETFRAME h=1285 id=8229 frame=0
+   14960 Slot13 h=1285 id=8229 z=0 pt=(173,52)
+   14960 MOVE h=1285 id=8229 -> (173,52) vis=True
+   14960 SETFRAME h=1293 id=8200 frame=0
+   14960 Slot13 h=1293 id=8200 z=0 pt=(-33,226)
+   14960 MOVE h=1293 id=8200 -> (-33,226) vis=True
+   18425 SHOW h=1288 id=8228
+   18425 SETFRAME h=1288 id=8228 frame=1
+   18425 Slot13 h=1288 id=8228 z=0 pt=(411,144)
+   18425 MOVE h=1288 id=8228 -> (411,144) vis=True
+   30360 SETFRAME h=1292 id=8201 frame=0
+   30360 Slot13 h=1292 id=8201 z=0 pt=(640,45)
+   30360 MOVE h=1292 id=8201 -> (640,45) vis=True
+   55880 MOVE h=1292 id=8201 -> (640,45) vis=True
+   88715 MOVE h=1292 id=8201 -> (640,45) vis=True
+   90035 SETFRAME h=1291 id=8203 frame=0
+   90035 Slot13 h=1291 id=8203 z=0 pt=(-92,422)
+   90035 MOVE h=1291 id=8203 -> (-92,422) vis=True
+  114785 MOVE h=1292 id=8201 -> (640,45) vis=True
+  150040 MOVE h=1292 id=8201 -> (640,45) vis=True
+  178200 MOVE h=1292 id=8201 -> (640,45) vis=True
+  215545 MOVE h=1292 id=8201 -> (640,45) vis=True
+  243540 MOVE h=1292 id=8201 -> (640,45) vis=True
+  268895 MOVE h=1292 id=8201 -> (640,45) vis=True
+  293535 MOVE h=1292 id=8201 -> (640,45) vis=True
+  318395 MOVE h=1292 id=8201 -> (640,45) vis=True
+  341715 MOVE h=1292 id=8201 -> (640,45) vis=True
+  362560 MOVE h=1292 id=8201 -> (640,45) vis=True
+  391050 MOVE h=1292 id=8201 -> (640,45) vis=True
+  428395 MOVE h=1292 id=8201 -> (640,45) vis=True
+  455730 MOVE h=1292 id=8201 -> (640,45) vis=True
+  478115 MOVE h=1292 id=8201 -> (640,45) vis=True
+  506660 MOVE h=1292 id=8201 -> (640,45) vis=True
+  533500 MOVE h=1292 id=8201 -> (640,45) vis=True
+  573265 MOVE h=1292 id=8201 -> (640,45) vis=True
+  606980 MOVE h=1292 id=8201 -> (640,45) vis=True
+  641905 MOVE h=1292 id=8201 -> (640,45) vis=True
+  670340 MOVE h=1292 id=8201 -> (640,45) vis=True
+  698225 MOVE h=1292 id=8201 -> (640,45) vis=True
+  722975 MOVE h=1292 id=8201 -> (640,45) vis=True
+  755315 MOVE h=1292 id=8201 -> (640,45) vis=True
+  789195 MOVE h=1292 id=8201 -> (640,45) vis=True
+  818180 MOVE h=1292 id=8201 -> (640,45) vis=True
+  854920 MOVE h=1292 id=8201 -> (640,45) vis=True
+  882915 MOVE h=1292 id=8201 -> (640,45) vis=True
+  903265 MOVE h=1292 id=8201 -> (640,45) vis=True
+  928895 MOVE h=1292 id=8201 -> (640,45) vis=True
+  957990 MOVE h=1292 id=8201 -> (640,45) vis=True
+  989945 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1011340 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1047530 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1067715 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1106545 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1140865 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1175405 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1196360 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1224960 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1255705 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1276935 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1310155 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1344750 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1369775 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1390125 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1422740 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1459260 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1486595 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1510465 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1537800 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1565300 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1600555 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1638230 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1671065 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1703405 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1735030 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1766875 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1799985 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1825560 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1848055 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1876710 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1906465 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1934020 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1956020 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 1987040 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2015695 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2041875 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2080760 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2105675 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2131415 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2154570 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2185425 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2223980 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2245265 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2277385 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2299935 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2331560 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2356585 MOVE h=1292 id=8201 -> (640,45) vis=True
+ 2383700 MOVE h=1292 id=8201 -> (640,45) vis=True
